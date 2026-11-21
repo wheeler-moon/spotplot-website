@@ -237,3 +237,16 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 .motion .hero .grad { animation: grad-sweep 2.4s var(--ease) 0.5s both; }
 .motion .section-head.in .grad { background-position: 0 0; }
 @keyframes grad-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Thanks and Student pages */
+.simple-page { max-width: 640px; padding: 96px 16px 120px; }
+.simple-page h1 { font-size: 44px; letter-spacing: -0.03em; margin: 0 0 12px; line-height: 1.1; }
+.simple-page .intro { color: var(--text-2); font-size: 19px; margin: 0 0 28px; }
+.simple-page ol { padding-left: 22px; color: #D1D1D6; font-size: 17px; }
+.simple-page li { margin: 8px 0; }
+.simple-page .fine { text-align: left; color: var(--text-2); font-size: 15px; margin: 16px 0 0; min-height: 1em; }
+.simple-page .fine.error { color: #FF453A; }
+.email-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.email-form input { flex: 1 1 240px; min-width: 0; height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 16px; font-family: inherit; }
+.email-form input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.email-form .btn:disabled { opacity: 0.6; cursor: default; }

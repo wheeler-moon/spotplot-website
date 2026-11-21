@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student plan · SpotPlot</title>
+  <meta name="description" content="Confirm your school email to get SpotPlot Student.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="img/icon-256.png" alt="">SpotPlot</a>
+      <nav class="nav-links">
+        <a href="index.html#features" class="hide-sm">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="manual.html">Manual</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <a class="btn btn-primary btn-small" href="index.html#download">Download</a>
+    </div>
+  </header>
+
+  <main class="wrap simple-page">
+    <h1>SpotPlot for students</h1>
+    <p class="intro">$8 a month or $72 a year, with everything in Standard. Enter your school email (ending in .edu) and we'll send you a link to continue.</p>
+    <form id="student-form" class="email-form">
+      <input type="email" id="student-email" placeholder="you@school.edu" autocomplete="email" required>
+      <button class="btn btn-primary" type="submit">Send my link</button>
+    </form>
+    <p id="student-msg" class="fine" role="status"></p>
+    <p class="fine">A student license lasts until you graduate, up to 4 years.</p>
+  </main>
+  <script>
+    const SERVER = 'https://spotplot-server.onrender.com';
+    const form = document.getElementById('student-form'), msg = document.getElementById('student-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('student-email').value.trim();
+      const button = form.querySelector('button');
+      button.disabled = true; msg.textContent = 'Sending…'; msg.className = 'fine';
+      try {
+        const r = await fetch(SERVER + '/student/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok) { msg.textContent = 'Check your email: your link is on its way. It works for 24 hours.'; form.reset(); }
+        else { msg.textContent = data.error || 'Something went wrong. Please try again.'; msg.className = 'fine error'; }
+      } catch (err) { msg.textContent = 'Couldn\'t reach SpotPlot. Check your connection and try again.'; msg.className = 'fine error'; }
+      button.disabled = false;
+    });
+  </script>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 SpotPlot</span>
+      <nav>
+        <a href="manual.html">Manual</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:wheeler@wheelermoon.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
