@@ -250,3 +250,8 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 .email-form input { flex: 1 1 240px; min-width: 0; height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 16px; font-family: inherit; }
 .email-form input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 .email-form .btn:disabled { opacity: 0.6; cursor: default; }
+
+/* SpotPlot for iPad section */
+.ipad-frame { max-width: 880px; margin: 0 auto 48px; padding: 14px; background: #1C1C1E; border-radius: 34px; box-shadow: 0 40px 120px rgba(10, 132, 255, 0.18), 0 0 0 1px var(--line); }
+.ipad-frame img, .ipad-placeholder { display: block; width: 100%; border-radius: 22px; }
+.ipad-placeholder { aspect-ratio: 4 / 3; background: var(--panel-2); color: var(--text-3); display: flex; align-items: center; justify-content: center; font-size: 17px; }
