@@ -90,29 +90,34 @@
                 <span class="caption"><b>Caller sheet.</b> Every spot side by side, cue by cue, with color changes highlighted so the caller sees what's coming.</span></button></li>
               <li><button type="button" role="tab" aria-selected="false" data-index="2"><span class="head"><span class="plus">+</span><span class="name">Face sheets</span></span>
                 <span class="caption"><b>Face sheets.</b> Photos, performer names and costume notes, so operators know who they're picking up.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="3"><span class="head"><span class="plus">+</span><span class="name">Color load</span></span>
+                <span class="caption"><b>Color load.</b> Every spot's gels, frame by frame, for loading in.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="4"><span class="head"><span class="plus">+</span><span class="name">Spot notes</span></span>
+                <span class="caption"><b>Spot notes.</b> Notes for each operator, gathered by spot and ready to hand out.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="5"><span class="head"><span class="plus">+</span><span class="name">Scene list</span></span>
+                <span class="caption"><b>Scene list.</b> Every scene and song with its cues and pages, act breaks marked.</span></button></li>
             </ul>
           </div>
           <div class="gallery-stage">
             <img class="on" src="img/spot1-p1.jpg" alt="A printed SpotPlot spot sheet for one operator, with the gel load across the top." loading="lazy">
             <img src="img/caller-p1.jpg" alt="A printed SpotPlot caller sheet with every spot side by side, cue by cue." loading="lazy">
             <img src="img/characters-p1.jpg" alt="A printed SpotPlot face sheet with a photo, performer name and costume note for each character." loading="lazy">
+            <!-- TODO: pictures of these three sheets from an example show -->
+            <div class="gallery-placeholder" role="img" aria-label="Color load sheet (picture coming)">Color load</div>
+            <div class="gallery-placeholder" role="img" aria-label="Spot notes sheet (picture coming)">Spot notes</div>
+            <div class="gallery-placeholder" role="img" aria-label="Scene list sheet (picture coming)">Scene list</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="ipad">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">New · SpotPlot for iPad</p>
-          <h2>The spot sheet, in the operator's hands. <span class="grad">Free.</span></h2>
-          <p>Operators run the show from an iPad instead of paper. When you change a cue, they see exactly what changed.</p>
-        </div>
-      </div>
+    <section id="ipad" class="ipad-section">
       <!-- Scroll scene: the iPad stays put while you scroll. It starts upright on one operator's spot sheet,
            then turns sideways to the caller's view. TODO: real iPad screenshots from an example show -->
       <div class="ipad-scroll" data-ipad-scroll>
         <div class="ipad-sticky">
+          <h2 class="ipad-title">SpotPlot for <span class="grad">iPad</span></h2>
+          <div class="ipad-stage">
           <div class="ipad-words">
             <p class="ipad-line one"><b>Every operator.</b> Their own spot, cue by cue, right in their hands.</p>
             <p class="ipad-line two"><b>The caller.</b> Every spot side by side, the whole show at a glance.</p>
@@ -122,6 +127,7 @@
               <img class="ipad-portrait" src="img/spot1-p1.jpg" alt="SpotPlot for iPad, upright, showing one operator's spot, cue by cue.">
               <div class="ipad-landscape"><img src="img/caller-p1.jpg" alt="SpotPlot for iPad, sideways, showing the caller's view with every spot side by side."></div>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -258,7 +264,7 @@
     // has opened), the one before shrinks back to a pill, and the sheet on the right fades across
     document.querySelectorAll('[data-gallery]').forEach(function (g) {
       var tabs = Array.prototype.slice.call(g.querySelectorAll('[role=tab]'));
-      var imgs = g.querySelectorAll('.gallery-stage img');
+      var imgs = g.querySelectorAll('.gallery-stage > *');
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var current = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
       function resize(btn, change) {
@@ -308,7 +314,7 @@
       var box = document.querySelector('[data-ipad-scroll]');
       if (!box) return;
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var device = box.querySelector('.ipad-device'), portrait = box.querySelector('.ipad-portrait'),
+      var title = box.querySelector('.ipad-title'), sticky = box.querySelector('.ipad-sticky'), device = box.querySelector('.ipad-device'), portrait = box.querySelector('.ipad-portrait'),
           landscape = box.querySelector('.ipad-landscape'), one = box.querySelector('.ipad-line.one'), two = box.querySelector('.ipad-line.two');
       var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
       var clamp = function (t) { return Math.max(0, Math.min(1, t)); };
@@ -317,7 +323,17 @@
         ticking = false;
         var r = box.getBoundingClientRect();
         var p = still ? 0 : clamp(-r.top / (r.height - window.innerHeight));
-        var turn = ease(clamp((p - 0.3) / 0.4));          // turns between 30% and 70% of the way
+        // 0–25%: the title zooms in from huge. 25–40%: it rises to the top and the iPad comes up.
+        // 45–80%: the iPad turns sideways and the screen changes.
+        var zoom = ease(clamp(p / 0.25)), lift = ease(clamp((p - 0.25) / 0.15));
+        var H = sticky.clientHeight, th = title.offsetHeight;
+        var up = (H * 0.05 + th / 2) - H / 2;               // from the middle to near the top
+        title.style.transform = 'translate(-50%, -50%) translateY(' + (up * lift) + 'px) scale(' + (6 - 5 * zoom) + ')';
+        title.style.opacity = still ? 1 : zoom;
+        var rise = still ? 1 : lift;
+        device.parentElement.style.opacity = rise;
+        device.parentElement.style.transform = 'translateY(' + (40 * (1 - rise)) + 'vh)';
+        var turn = ease(clamp((p - 0.45) / 0.35));
         device.style.transform = 'rotate(' + (-90 * turn) + 'deg) scale(' + (1 + 0.25 * turn) + ')';
         var swap = clamp((turn - 0.35) / 0.3);            // the screen changes mid-turn
         portrait.style.opacity = 1 - swap;
