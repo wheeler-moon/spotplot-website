@@ -65,28 +65,40 @@
           <div class="media"><img src="img/dashboard.jpg" alt="A show's dashboard in SpotPlot, listing the cue list, scenes, characters, spot notes and printing, with each spot's operator, position and fixture." loading="lazy" width="2000" height="1250"></div>
         </div>
 
-        <div class="feature flip">
-          <div class="text">
-            <h3>Customizable, modern paperwork.</h3>
-            <p>All spots side by side, cue by cue. Iris, color and time sit in one clean strip, and When and Notes get their own box.</p>
-          </div>
-          <div class="media paper"><img src="img/caller-p1.jpg" alt="A printed SpotPlot caller sheet with three spots side by side, cue by cue, and color changes highlighted in yellow." loading="lazy" width="1600" height="1237"></div>
-        </div>
-
-        <div class="feature">
-          <div class="text">
-            <h3>A spot sheet for every operator.</h3>
-            <p>Each operator gets their own sheet with their gel load across the top and only what they need, cue by cue.</p>
-            <ul>
-              <li>Hide any attributes the operator doesn't need to see</li>
-              <li>A live preview shows exactly what will print before you export</li>
-            </ul>
-          </div>
-          <div class="media paper" style="max-width:520px;margin:0 auto"><img src="img/spot1-p1.jpg" alt="A printed SpotPlot spot sheet for Spot 1, with the gel load across the top and each cue's action, character, iris, color and timing." loading="lazy" width="1600" height="2071"></div>
-        </div>
       </div>
     </section>
 
+
+
+    <section id="paperwork">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Paperwork</p>
+          <h2>Every sheet your team needs. <span class="grad">Ready to print.</span></h2>
+        </div>
+        <div class="gallery" data-gallery>
+          <div class="gallery-side">
+            <div class="gallery-arrows">
+              <button type="button" class="gallery-arrow" data-step="-1" aria-label="Previous sheet">&#8963;</button>
+              <button type="button" class="gallery-arrow" data-step="1" aria-label="Next sheet">&#8964;</button>
+            </div>
+            <ul class="gallery-list" role="tablist">
+              <li><button type="button" role="tab" aria-selected="true" data-index="0"><span class="plus">+</span><span class="name">Spot sheets</span>
+                <span class="caption"><b>Spot sheets.</b> One for each operator: their gel load across the top, and only what they need, cue by cue.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="1"><span class="plus">+</span><span class="name">Caller sheet</span>
+                <span class="caption"><b>Caller sheet.</b> Every spot side by side, cue by cue, with color changes highlighted so the caller sees what's coming.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="2"><span class="plus">+</span><span class="name">Face sheets</span>
+                <span class="caption"><b>Face sheets.</b> Photos, performer names and costume notes, so operators know who they're picking up.</span></button></li>
+            </ul>
+          </div>
+          <div class="gallery-stage">
+            <img class="on" src="img/spot1-p1.jpg" alt="A printed SpotPlot spot sheet for one operator, with the gel load across the top." loading="lazy">
+            <img src="img/caller-p1.jpg" alt="A printed SpotPlot caller sheet with every spot side by side, cue by cue." loading="lazy">
+            <img src="img/characters-p1.jpg" alt="A printed SpotPlot face sheet with a photo, performer name and costume note for each character." loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="ipad">
       <div class="wrap">
@@ -226,5 +238,18 @@
       </nav>
     </div>
   </footer>
+  <script>
+    // Paperwork gallery: pick a sheet from the list (or the arrows) and its picture fades in
+    document.querySelectorAll('[data-gallery]').forEach(function (g) {
+      var tabs = g.querySelectorAll('[role=tab]'), imgs = g.querySelectorAll('.gallery-stage img'), current = 0;
+      function show(i) {
+        current = (i + tabs.length) % tabs.length;
+        tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === current ? 'true' : 'false'); });
+        imgs.forEach(function (im, k) { im.classList.toggle('on', k === current); });
+      }
+      tabs.forEach(function (t) { t.addEventListener('click', function () { show(Number(t.dataset.index)); }); });
+      g.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { show(current + Number(b.dataset.step)); }); });
+    });
+  </script>
 </body>
 </html>
