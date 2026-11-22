@@ -252,9 +252,6 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 .email-form .btn:disabled { opacity: 0.6; cursor: default; }
 
 /* SpotPlot for iPad section */
-.ipad-frame { max-width: 880px; margin: 0 auto 48px; padding: 14px; background: #1C1C1E; border-radius: 34px; box-shadow: 0 40px 120px rgba(10, 132, 255, 0.18), 0 0 0 1px var(--line); }
-.ipad-frame img, .ipad-placeholder { display: block; width: 100%; border-radius: 22px; }
-.ipad-placeholder { aspect-ratio: 4 / 3; background: var(--panel-2); color: var(--text-3); display: flex; align-items: center; justify-content: center; font-size: 17px; }
 
 /* Paperwork gallery: a black panel with a list of sheets on the left (the chosen one opens into a
    caption) and the sheet itself on the right, fading from one to the next */
@@ -293,3 +290,23 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 .nav-links a.here::after { content: ""; position: absolute; left: 0; right: 0; bottom: -15px; height: 1px; background: var(--text); }
 .nav { transition: background 0.3s ease; }
 .nav.scrolled { background: rgba(22, 22, 23, 0.8); }
+
+/* iPad scroll scene: a tall block whose middle stays pinned while the iPad turns */
+.ipad-scroll { height: 260vh; position: relative; margin: 8px 0 72px; }
+.ipad-sticky { position: sticky; top: 52px; height: calc(100vh - 52px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5vh; overflow: hidden; }
+.ipad-device { --h: min(62vh, 600px); flex: none; height: var(--h); width: calc(var(--h) * 0.75); padding: 12px; box-sizing: border-box; background: #1C1C1E; border-radius: 36px; box-shadow: 0 40px 120px rgba(10, 132, 255, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.14); will-change: transform; }
+.ipad-screen { position: relative; width: 100%; height: 100%; border-radius: 25px; overflow: hidden; background: #fff; }
+.ipad-portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ipad-landscape { position: absolute; top: 50%; left: 50%; width: calc((var(--h) - 24px)); height: calc(var(--h) * 0.75 - 24px); transform: translate(-50%, -50%) rotate(90deg); opacity: 0; background: #fff; }
+.ipad-landscape img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ipad-words { position: relative; order: 2; width: min(560px, calc(100% - 32px)); height: 64px; text-align: center; }
+.ipad-line { position: absolute; top: 0; left: 0; right: 0; margin: 0; font-size: 24px; line-height: 1.3; color: var(--text-2); }
+.ipad-line b { color: var(--text); font-weight: 600; }
+.ipad-line.two { opacity: 0; }
+@media (max-width: 860px) {
+  .ipad-scroll { height: 220vh; }
+  .ipad-device { --h: min(52vh, 520px); }
+  .ipad-line { font-size: 19px; }
+}
+}
+@media (prefers-reduced-motion: reduce) { .ipad-scroll { height: auto; } .ipad-sticky { position: static; height: auto; padding: 40px 0; } }

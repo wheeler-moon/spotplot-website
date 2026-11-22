@@ -108,10 +108,24 @@
           <h2>The spot sheet, in the operator's hands. <span class="grad">Free.</span></h2>
           <p>Operators run the show from an iPad instead of paper. When you change a cue, they see exactly what changed.</p>
         </div>
-        <div class="ipad-frame">
-          <!-- TODO: iPad screenshot from an example show (spot view, landscape) -->
-          <div class="ipad-placeholder">iPad screenshot</div>
+      </div>
+      <!-- Scroll scene: the iPad stays put while you scroll. It starts upright on one operator's spot sheet,
+           then turns sideways to the caller's view. TODO: real iPad screenshots from an example show -->
+      <div class="ipad-scroll" data-ipad-scroll>
+        <div class="ipad-sticky">
+          <div class="ipad-words">
+            <p class="ipad-line one"><b>Every operator.</b> Their own spot, cue by cue, right in their hands.</p>
+            <p class="ipad-line two"><b>The caller.</b> Every spot side by side, the whole show at a glance.</p>
+          </div>
+          <div class="ipad-device">
+            <div class="ipad-screen">
+              <img class="ipad-portrait" src="img/spot1-p1.jpg" alt="SpotPlot for iPad, upright, showing one operator's spot, cue by cue.">
+              <div class="ipad-landscape"><img src="img/caller-p1.jpg" alt="SpotPlot for iPad, sideways, showing the caller's view with every spot side by side."></div>
+            </div>
+          </div>
         </div>
+      </div>
+      <div class="wrap">
         <div class="grid ipad-grid">
           <div class="card"><div class="dot" style="background:#0A84FF">↻</div><h4>Updates you control</h4><p>Click Send to iPads on the cue list. Each operator sees what changed, cue by cue, and updates when they're ready.</p></div>
           <div class="card"><div class="dot" style="background:#30D158">◎</div><h4>Their spot, their way</h4><p>Each operator picks their spot. Hide Off and tracked cues, reorder columns, show symbols, words or both.</p></div>
@@ -287,6 +301,35 @@
       window.addEventListener('scroll', mark, { passive: true });
       window.addEventListener('resize', mark);
       mark();
+    })();
+    // iPad scene: while the tall block scrolls past, the iPad (pinned in the middle) turns from upright
+    // to sideways, and the screen and caption change from the operator's spot to the caller's view
+    (function () {
+      var box = document.querySelector('[data-ipad-scroll]');
+      if (!box) return;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var device = box.querySelector('.ipad-device'), portrait = box.querySelector('.ipad-portrait'),
+          landscape = box.querySelector('.ipad-landscape'), one = box.querySelector('.ipad-line.one'), two = box.querySelector('.ipad-line.two');
+      var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      var clamp = function (t) { return Math.max(0, Math.min(1, t)); };
+      var ticking = false;
+      function draw() {
+        ticking = false;
+        var r = box.getBoundingClientRect();
+        var p = still ? 0 : clamp(-r.top / (r.height - window.innerHeight));
+        var turn = ease(clamp((p - 0.3) / 0.4));          // turns between 30% and 70% of the way
+        device.style.transform = 'rotate(' + (-90 * turn) + 'deg) scale(' + (1 + 0.25 * turn) + ')';
+        var swap = clamp((turn - 0.35) / 0.3);            // the screen changes mid-turn
+        portrait.style.opacity = 1 - swap;
+        landscape.style.opacity = swap;
+        var out = clamp(swap * 2), inn = clamp(swap * 2 - 1);   // the first line leaves, then the second arrives
+        one.style.opacity = 1 - out; one.style.transform = 'translateY(' + (-14 * out) + 'px)';
+        two.style.opacity = inn; two.style.transform = 'translateY(' + (14 * (1 - inn)) + 'px)';
+      }
+      function ask() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+      window.addEventListener('scroll', ask, { passive: true });
+      window.addEventListener('resize', ask);
+      draw();
     })();
   </script>
 </body>
