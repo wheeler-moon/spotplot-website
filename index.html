@@ -19,7 +19,8 @@
     <div class="wrap">
       <a class="brand" href="index.html"><img src="img/icon-256.png" alt="">SpotPlot</a>
       <nav class="nav-links">
-        <a href="#features" class="hide-sm">Features</a>
+        <a href="#features" class="hide-sm">Mac</a>
+        <a href="#paperwork" class="hide-sm">Paperwork</a>
         <a href="#ipad">iPad</a>
         <a href="#pricing">Pricing</a>
         <a href="manual.html">Manual</a>
@@ -83,11 +84,11 @@
               <button type="button" class="gallery-arrow" data-step="1" aria-label="Next sheet">&#8964;</button>
             </div>
             <ul class="gallery-list" role="tablist">
-              <li><button type="button" role="tab" aria-selected="true" data-index="0"><span class="plus">+</span><span class="name">Spot sheets</span>
+              <li><button type="button" role="tab" aria-selected="true" data-index="0"><span class="head"><span class="plus">+</span><span class="name">Spot sheets</span></span>
                 <span class="caption"><b>Spot sheets.</b> One for each operator: their gel load across the top, and only what they need, cue by cue.</span></button></li>
-              <li><button type="button" role="tab" aria-selected="false" data-index="1"><span class="plus">+</span><span class="name">Caller sheet</span>
+              <li><button type="button" role="tab" aria-selected="false" data-index="1"><span class="head"><span class="plus">+</span><span class="name">Caller sheet</span></span>
                 <span class="caption"><b>Caller sheet.</b> Every spot side by side, cue by cue, with color changes highlighted so the caller sees what's coming.</span></button></li>
-              <li><button type="button" role="tab" aria-selected="false" data-index="2"><span class="plus">+</span><span class="name">Face sheets</span>
+              <li><button type="button" role="tab" aria-selected="false" data-index="2"><span class="head"><span class="plus">+</span><span class="name">Face sheets</span></span>
                 <span class="caption"><b>Face sheets.</b> Photos, performer names and costume notes, so operators know who they're picking up.</span></button></li>
             </ul>
           </div>
@@ -239,17 +240,54 @@
     </div>
   </footer>
   <script>
-    // Paperwork gallery: pick a sheet from the list (or the arrows) and its picture fades in
+    // Paperwork gallery: the chosen pill grows in place into its caption box (the words fade in once it
+    // has opened), the one before shrinks back to a pill, and the sheet on the right fades across
     document.querySelectorAll('[data-gallery]').forEach(function (g) {
-      var tabs = g.querySelectorAll('[role=tab]'), imgs = g.querySelectorAll('.gallery-stage img'), current = 0;
-      function show(i) {
-        current = (i + tabs.length) % tabs.length;
-        tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === current ? 'true' : 'false'); });
-        imgs.forEach(function (im, k) { im.classList.toggle('on', k === current); });
+      var tabs = Array.prototype.slice.call(g.querySelectorAll('[role=tab]'));
+      var imgs = g.querySelectorAll('.gallery-stage img');
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var current = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+      function resize(btn, change) {
+        if (still) { change(); return; }
+        var from = btn.getBoundingClientRect();
+        btn.style.transition = 'none'; btn.style.width = ''; btn.style.height = '';
+        change();
+        var to = btn.getBoundingClientRect();
+        btn.style.width = from.width + 'px'; btn.style.height = from.height + 'px';
+        btn.offsetWidth;   // start from the old size
+        btn.style.transition = '';
+        btn.style.width = to.width + 'px'; btn.style.height = to.height + 'px';
+        clearTimeout(btn._done);
+        btn._done = setTimeout(function () { btn.style.width = ''; btn.style.height = ''; }, 600);
       }
-      tabs.forEach(function (t) { t.addEventListener('click', function () { show(Number(t.dataset.index)); }); });
+      function show(i) {
+        i = (i + tabs.length) % tabs.length;
+        if (i === current) return;
+        var old = tabs[current], next = tabs[i];
+        resize(old, function () { old.setAttribute('aria-selected', 'false'); });
+        resize(next, function () { next.setAttribute('aria-selected', 'true'); });
+        imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+        current = i;
+      }
+      tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
       g.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { show(current + Number(b.dataset.step)); }); });
     });
+
+    // Product bar: the link for the part of the page you're reading is underlined
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      function mark() {
+        var y = window.scrollY + window.innerHeight * 0.35, on = -1;
+        sections.forEach(function (sec, i) { if (sec && sec.offsetTop <= y) on = i; });
+        if (on >= 0 && sections[on].offsetTop + sections[on].offsetHeight < y) on = -1;
+        links.forEach(function (a, i) { a.classList.toggle('here', i === on); });
+        document.querySelector('.nav').classList.toggle('scrolled', window.scrollY > 40);
+      }
+      window.addEventListener('scroll', mark, { passive: true });
+      window.addEventListener('resize', mark);
+      mark();
+    })();
   </script>
 </body>
 </html>
