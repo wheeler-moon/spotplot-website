@@ -29,6 +29,7 @@ This site is one of several SpotPlot projects. The shared docs live in the deskt
 
 - **The manual and support pages must match the app.** When the desktop or iPad app changes how something works or looks, update these pages (and screenshots if they're now wrong) as part of that change.
 - The top bar and footer are repeated in all five pages: change all five.
+- Wording follows the marketing message in followspot `TODO.md` → Marketing: friendly, inviting, easy to use, every design element considered.
 - Pricing: Standard and Student are shown; Production and Education are "Coming soon" without prices. Buy buttons stay "Coming soon" until Stripe is set up (see README).
 - The download link points to the newest GitHub release's `SpotPlot.dmg`, so releases must keep that file name.
 - Check pages at desktop and phone widths: nothing should scroll sideways.
