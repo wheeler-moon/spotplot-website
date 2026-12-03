@@ -249,6 +249,10 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 .email-form { display: flex; gap: 10px; flex-wrap: wrap; }
 .email-form input { flex: 1 1 240px; min-width: 0; height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 16px; font-family: inherit; }
 .email-form input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.email-form[hidden] { display: none; }
+#windows { scroll-margin-top: 90px; }
+.faq .email-form { max-width: 520px; margin-top: 14px; padding-bottom: 20px; }
+.faq .form-msg { min-height: 1em; } .faq .form-msg:empty { display: none; } .faq .form-msg.error { color: #FF453A; }
 .email-form .btn:disabled { opacity: 0.6; cursor: default; }
 
 /* SpotPlot for iPad section */

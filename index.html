@@ -221,7 +221,16 @@
       <div class="wrap">
         <div class="section-head"><h2>Questions</h2></div>
         <div class="faq">
-          <details><summary>Which Macs does SpotPlot run on?</summary><p>Macs with Apple silicon (M1 or newer) and macOS 13 or later. SpotPlot isn't available for Windows. Operators can follow the show on <a href="#ipad">SpotPlot for iPad</a>, free on the App Store.</p></details>
+          <details><summary>Which Macs does SpotPlot run on?</summary><p>Macs with Apple silicon (M1 or newer) and macOS 13 or later. Operators can follow the show on <a href="#ipad">SpotPlot for iPad</a>, free on the App Store.</p></details>
+          <details id="windows"><summary>Is there a Windows version?</summary>
+            <p>Not yet. Would you use one? Leave your email and we'll let you know if SpotPlot comes to Windows.</p>
+            <form id="windows-form" class="email-form">
+              <input type="email" id="windows-email" aria-label="Email address" placeholder="you@email.com" autocomplete="email" required>
+              <input type="text" name="website" id="windows-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+              <button class="btn btn-primary" type="submit">Join the waitlist</button>
+            </form>
+            <p id="windows-msg" class="form-msg" role="status"></p>
+          </details>
           <details><summary>My followspot paperwork is in FileMaker. Can I bring my shows?</summary><p>Yes. SpotPlot imports followspot shows straight from the FileMaker file, no FileMaker needed: spots, gels, characters, scenes and every cue. See <a href="manual.html#filemaker">Import from FileMaker</a>.</p></details>
           <details><summary>Do I need to be online?</summary><p>Only to activate your license. After that SpotPlot works without Wi-Fi, and your shows are saved on your Mac.</p></details>
           <details><summary>Can I share a show with my associate or another designer?</summary><p>Yes. Export the show from its dashboard (or press <kbd>⌘E</kbd>) and send the .spotplot file. Everything comes along: cues, notes, highlights, photos and the logo. They double-click it to open it in SpotPlot.</p></details>
@@ -241,6 +250,7 @@
           <a class="btn btn-secondary" href="#pricing">See pricing</a>
         </div>
         <p class="fine">Requires a Mac with Apple silicon and macOS 13 or later. <a href="manual.html#install">Installation help</a></p>
+        <p class="fine">On Windows? <a href="#windows" data-open-windows>Join the waitlist</a></p>
         <!-- TODO at launch: App Store badge/link for SpotPlot for iPad -->
         <p class="fine">Operators: get <a href="#ipad">SpotPlot for iPad</a>, free on the App Store.</p>
       </div>
@@ -292,6 +302,27 @@
       tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
       g.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { show(current + Number(b.dataset.step)); }); });
     });
+
+    // Windows waitlist: links to #windows open its question; the form sends the email to SpotPlot's server
+    (function () {
+      var box = document.getElementById('windows'), form = document.getElementById('windows-form'), msg = document.getElementById('windows-msg');
+      function open() { box.open = true; }
+      document.querySelectorAll('[data-open-windows]').forEach(function (a) { a.addEventListener('click', open); });
+      if (location.hash === '#windows') { open(); box.scrollIntoView(); }
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var button = form.querySelector('button');
+        button.disabled = true; msg.textContent = 'Sending…'; msg.className = 'form-msg';
+        try {
+          var r = await fetch('https://spotplot-server.onrender.com/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: document.getElementById('windows-email').value.trim(), website: document.getElementById('windows-website').value }) });
+          var data = await r.json().catch(function () { return {}; });
+          if (r.ok) { msg.textContent = 'You\'re on the list. Thank you!'; form.reset(); form.hidden = true; }
+          else { msg.textContent = data.error || 'Something went wrong. Please try again.'; msg.className = 'form-msg error'; }
+        } catch (err) { msg.textContent = 'Couldn\'t reach SpotPlot. Check your connection and try again.'; msg.className = 'form-msg error'; }
+        button.disabled = false;
+      });
+    })();
 
     // Product bar: the link for the part of the page you're reading is underlined
     (function () {
