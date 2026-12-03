@@ -235,7 +235,7 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 /* Gradient headlines sweep their color in */
 .motion .grad { background-image: linear-gradient(90deg, #64D2FF, #0A84FF 30%, #5E5CE6 50%, #5E5CE6 100%); background-size: 200% 100%; background-position: 100% 0; transition: background-position 2.2s var(--ease) 0.25s; }
 .motion .hero .grad { animation: grad-sweep 2.4s var(--ease) 0.5s both; }
-.motion .section-head.in .grad { background-position: 0 0; }
+.motion .section-head.in .grad, .motion .swipe-title.in .grad { background-position: 0 0; }
 @keyframes grad-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 /* Thanks and Student pages */
@@ -297,7 +297,7 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 
 /* iPad scroll scene: a tall block whose middle stays pinned while the iPad turns */
 .ipad-section { padding-top: 0; }
-.ipad-scroll { height: 300vh; position: relative; margin: 0 0 72px; background: #000; }
+.ipad-scroll { height: 420vh; position: relative; margin: 0 0 72px; background: #000; }
 .ipad-sticky { position: sticky; top: 52px; height: calc(100vh - 52px); overflow: hidden; }
 .ipad-title { position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.03em; line-height: 1.05; transform-origin: center; will-change: transform, opacity; }
 .ipad-stage { position: absolute; inset: 0; padding-top: calc(5vh + 90px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; will-change: transform, opacity; }
@@ -311,7 +311,7 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 .ipad-line b { color: var(--text); font-weight: 600; }
 .ipad-line.two { opacity: 0; }
 @media (max-width: 860px) {
-  .ipad-scroll { height: 250vh; }
+  .ipad-scroll { height: 360vh; }
   .ipad-device { --h: min(44vh, 480px); }
   .ipad-line { font-size: 19px; }
 }
@@ -320,3 +320,68 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 
 .gallery-placeholder { position: absolute; inset: 8% 14%; border-radius: 6px; background: var(--panel-2); color: var(--text-3); display: flex; align-items: center; justify-content: center; font-size: 17px; opacity: 0; transform: scale(0.97); transition: opacity 0.6s ease, transform 0.8s ease; }
 .gallery-placeholder.on { opacity: 1; transform: none; }
+
+/* iPad scene: a canvas draws the blue screen and the see-through words; the real heading stays for screen readers */
+.ipad-sweep { display: none; }
+.ipad-scroll.live .ipad-sweep { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.ipad-scroll.live .ipad-title { opacity: 0; }
+
+/* Three iPads: one in front, two sliding out from behind it */
+.trio-block { max-width: 1400px; margin: 0 auto 120px; padding: 40px 16px 0; overflow: hidden; }
+.trio-block .swipe-title { text-align: center; margin: 0 0 56px; padding: 0; }
+.trio { --out: 1; --w: min(52vw, 720px); position: relative; height: calc(var(--w) * 0.8); display: flex; align-items: center; justify-content: center; }
+.trio-ipad { position: absolute; aspect-ratio: 4 / 3; padding: calc(var(--w) * 0.022); background: #0B0B0C; border-radius: calc(var(--w) * 0.05); box-shadow: inset 0 0 0 1px #48484A, 0 0 0 1px #1C1C1E, 0 40px 100px rgba(0, 0, 0, 0.7); }
+.trio-ipad.mid { width: var(--w); z-index: 2; }
+.trio-ipad.left, .trio-ipad.right { width: calc(var(--w) * 0.78); }
+.trio-ipad.left { transform: translateX(calc(var(--w) * -0.52 * var(--out))) scale(calc(0.9 + 0.1 * var(--out))); }
+.trio-ipad.right { transform: translateX(calc(var(--w) * 0.52 * var(--out))) scale(calc(0.9 + 0.1 * var(--out))); }
+.trio-screen { width: 100%; height: 100%; border-radius: calc(var(--w) * 0.03); overflow: hidden; background: radial-gradient(120% 120% at 10% 0%, #0A84FF, #132a6b 45%, #101014 100%); padding: 5%; box-sizing: border-box; }
+.trio-ipad.left .trio-screen { background: radial-gradient(120% 120% at 0% 100%, #30D158, #0d3a3a 45%, #101014 100%); }
+.trio-ipad.right .trio-screen { background: radial-gradient(120% 120% at 100% 0%, #5E5CE6, #27195c 45%, #101014 100%); }
+/* Stand-in screen until there are real pictures: a window of cue rows */
+.sk { height: 100%; display: flex; flex-direction: column; gap: 3.2%; background: rgba(20, 20, 22, 0.94); border-radius: calc(var(--w) * 0.018); padding: 4%; box-sizing: border-box; }
+.sk-bar { flex: none; width: 34%; height: 5%; border-radius: 4px; background: rgba(255, 255, 255, 0.5); margin-bottom: 2%; }
+.sk-row { flex: 1; display: flex; gap: 2%; min-height: 0; }
+.sk-cell { flex: 1; display: flex; align-items: center; gap: 5%; padding: 0 4%; background: rgba(255, 255, 255, 0.07); border-radius: calc(var(--w) * 0.01); min-width: 0; }
+.sk-cell i { flex: none; width: calc(var(--w) * 0.02); height: calc(var(--w) * 0.02); border-radius: 50%; background: var(--green); }
+.sk-row:nth-child(3n) .sk-cell i { background: var(--blue); } .sk-row:nth-child(4n) .sk-cell i { background: var(--orange); }
+.sk-cell b { width: 30%; height: 16%; border-radius: 3px; background: rgba(255, 255, 255, 0.6); }
+.sk-cell u { width: 24%; height: 12%; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
+.sk-row.hot .sk-cell { background: rgba(255, 69, 58, 0.28); } .sk-row.hot .sk-cell i { background: #FF453A; }
+@media (max-width: 760px) { .trio { --w: 74vw; } .trio-block { margin-bottom: 72px; } }
+
+/* Rows of cards you swipe sideways, with arrows below. They run off the right edge of the screen */
+.swipe { --gutter: max(16px, calc((100vw - var(--max)) / 2 + 16px)); }
+.swipe-title { font-size: clamp(34px, 4.6vw, 56px); letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 44px; padding: 0 var(--gutter); }
+.swipe-row { list-style: none; margin: 0; padding: 8px var(--gutter); display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
+.swipe-row::-webkit-scrollbar { display: none; }
+.swipe-row:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 12px; }
+.swipe-row > li { flex: none; scroll-snap-align: start; }
+.swipe-arrows { display: flex; justify-content: flex-end; gap: 14px; padding: 28px var(--gutter) 0; }
+.swipe-arrows button { width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.16); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; transition: background 0.3s, opacity 0.3s; }
+.swipe-arrows button:hover { background: rgba(255, 255, 255, 0.26); }
+.swipe-arrows button:disabled { opacity: 0.35; cursor: default; }
+
+/* Tall picture with a caption under it */
+.tile { width: min(360px, 78vw); }
+.tile-media { aspect-ratio: 4 / 5; border-radius: 28px; background: radial-gradient(130% 100% at 50% 110%, color-mix(in srgb, var(--tint) 62%, #1C1C1E), #1C1C1E 70%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+.tile-media span, .more-pic span { color: rgba(255, 255, 255, 0.55); font-weight: 600; font-size: 19px; }
+.tile p { margin: 22px 14px 0; font-size: 20px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; color: #86868B; }
+.tile p b { color: var(--text); font-weight: 600; }
+
+/* Black cards on a grey band, each with a + for its picture */
+.more-band { background: #161617; }
+.more-card { position: relative; width: min(330px, 80vw); min-height: 340px; border-radius: 28px; background: #000; overflow: hidden; }
+.more-front { padding: 40px 30px 92px; transition: opacity 0.4s; }
+.more-front svg { width: 46px; height: 46px; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 34px; }
+.more-front h3 { margin: 0 0 12px; font-size: 26px; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
+.more-front p { margin: 0; font-size: 16px; color: var(--text); line-height: 1.45; }
+.more-pic { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #2A2A2E, #141416); opacity: 0; visibility: hidden; transform: scale(1.04); transition: opacity 0.4s, transform 0.6s var(--ease), visibility 0.4s; }
+.more-card.open .more-pic { opacity: 1; visibility: visible; transform: none; }
+.more-card.open .more-front { opacity: 0; }
+.more-plus { position: absolute; right: 22px; bottom: 22px; width: 40px; height: 40px; border-radius: 50%; border: none; background: #E8E8ED; cursor: pointer; transition: transform 0.4s var(--ease); }
+.more-plus::before, .more-plus::after { content: ""; position: absolute; left: 12px; top: 18.5px; width: 16px; height: 3px; border-radius: 2px; background: #424245; }
+.more-plus::after { transform: rotate(90deg); }
+.more-plus:hover { transform: scale(1.06); }
+.more-card.open .more-plus { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .more-pic, .more-plus, .more-front { transition: none; } }

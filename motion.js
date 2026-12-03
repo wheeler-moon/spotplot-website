@@ -10,6 +10,7 @@
   // Things that rise into place as they scroll into view. Siblings in a grid are staggered.
   var groups = [
     ['.section-head', 0],
+    ['.swipe-title', 0],
     ['.feature .text', 0],
     ['.feature .media', 0],
     ['.grid .card', 70],

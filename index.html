@@ -116,6 +116,7 @@
            then turns sideways to the caller's view. TODO: real iPad screenshots from an example show -->
       <div class="ipad-scroll" data-ipad-scroll>
         <div class="ipad-sticky">
+          <canvas class="ipad-sweep" aria-hidden="true"></canvas>
           <h2 class="ipad-title">SpotPlot for <span class="grad">iPad</span></h2>
           <div class="ipad-stage">
           <div class="ipad-words">
@@ -131,28 +132,85 @@
           </div>
         </div>
       </div>
-      <div class="wrap">
-        <div class="grid ipad-grid">
-          <div class="card"><div class="dot" style="background:#0A84FF">↻</div><h4>Updates you control</h4><p>Click Send to iPads on the cue list. Each operator sees what changed, cue by cue, and updates when they're ready.</p></div>
-          <div class="card"><div class="dot" style="background:#30D158">◎</div><h4>Their spot, their way</h4><p>Each operator picks their spot. Hide Off and tracked cues, reorder columns, show symbols, words or both.</p></div>
-          <div class="card"><div class="dot" style="background:#FF9F0A">▦</div><h4>A view for the caller</h4><p>Every spot side by side, cue by cue, laid out like the printed caller sheet.</p></div>
-          <div class="card"><div class="dot" style="background:#FF453A">⚑</div><h4>Flags and notes</h4><p>Flag a cue Missed, Clarify or Idea, and keep pencil notes that stay put through every update.</p></div>
-          <div class="card"><div class="dot" style="background:#5E5CE6">⌁</div><h4>No internet needed</h4><p>iPads connect to your Mac over the venue's Wi-Fi with a 6-digit code for each show.</p></div>
-          <div class="card"><div class="dot" style="background:#8E8E93">✓</div><h4>Free for operators</h4><p>Only the designer needs a license. Operators get SpotPlot for iPad free on the App Store.</p></div>
+      <!-- Three iPads. TODO: real iPad screenshots from an example show (operator, caller, flags) -->
+      <div class="trio-block">
+        <h2 class="swipe-title">The whole crew. <span class="grad">The same show.</span></h2>
+        <div class="trio" data-trio>
+          <div class="trio-ipad left"><div class="trio-screen" role="img" aria-label="SpotPlot for iPad: one operator's spot (picture coming)"><div class="sk" aria-hidden="true"><span class="sk-bar"></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span></div></div></div>
+          <div class="trio-ipad right"><div class="trio-screen" role="img" aria-label="SpotPlot for iPad: flagged cues (picture coming)"><div class="sk" aria-hidden="true"><span class="sk-bar"></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row hot"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span></span></div></div></div>
+          <div class="trio-ipad mid"><div class="trio-screen" role="img" aria-label="SpotPlot for iPad: the caller's view (picture coming)"><div class="sk" aria-hidden="true"><span class="sk-bar"></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span></span><span class="sk-row"><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span><span class="sk-cell"><i></i><b></b><u></u></span></span></div></div></div>
         </div>
+      </div>
+
+      <!-- Swipe cards. TODO: a tall picture or short clip in each -->
+      <div class="swipe" data-swipe>
+        <ul class="swipe-row" tabindex="0" aria-label="SpotPlot for iPad features">
+          <li class="tile">
+            <div class="tile-media" style="--tint:#0A84FF" role="img" aria-label="Updates you control (picture coming)"><span>Updates you control</span></div>
+            <p><b>Updates arrive when you send them.</b> Each operator sees what changed, cue by cue, and updates when they're ready.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media" style="--tint:#30D158" role="img" aria-label="Their spot (picture coming)"><span>Their spot</span></div>
+            <p><b>Each operator picks their spot,</b> hides what they don't need and puts the columns in their own order.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media" style="--tint:#FF9F0A" role="img" aria-label="Caller view (picture coming)"><span>Caller view</span></div>
+            <p><b>Every spot side by side</b> for the caller, laid out like the printed sheet.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media" style="--tint:#FF453A" role="img" aria-label="Flags and notes (picture coming)"><span>Flags and notes</span></div>
+            <p><b>Flag a cue</b> Missed, Clarify or Idea, and keep pencil notes that stay put through every update.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media" style="--tint:#5E5CE6" role="img" aria-label="No internet (picture coming)"><span>No internet</span></div>
+            <p><b>No internet needed.</b> iPads connect over the venue's Wi-Fi with a 6-digit code for each show.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media" style="--tint:#64D2FF" role="img" aria-label="Free (picture coming)"><span>Free</span></div>
+            <p><b>Free for operators.</b> Only the designer needs a license.</p>
+          </li>
+        </ul>
+        <div class="swipe-arrows"><button type="button" data-dir="-1" aria-label="Previous iPad feature" disabled>‹</button><button type="button" data-dir="1" aria-label="Next iPad feature">›</button></div>
       </div>
     </section>
 
-    <section style="padding-top:0">
-      <div class="wrap">
-        <div class="grid">
-          <div class="card"><div class="dot" style="background:#0A84FF">🎨</div><h4>Color loads</h4><p>Create paperwork to show the color load for each followspot.</p></div>
-          <div class="card"><div class="dot" style="background:#30D158">🎬</div><h4>Scenes and acts</h4><p>Group cues by scene and song. Headers stay pinned while you scroll, and act breaks stand out. Easily re-order scenes if a scene moves.</p></div>
-          <div class="card"><div class="dot" style="background:#FFD60A">📝</div><h4>Spot notes</h4><p>Write notes to operators from any cue, check them off once given, and print them by spot.</p></div>
-          <div class="card"><div class="dot" style="background:#FF9F0A">↗</div><h4>Share the show</h4><p>Export a whole show as one .spotplot file that can be saved and passed on to future productions or assistants.</p></div>
-          <div class="card"><div class="dot" style="background:#5E5CE6">⚙︎</div><h4>Make it yours</h4><p>Custom actions with your own icons, custom iris sizes, spot order, and which cue details show on screen and on paper.</p></div>
-          <div class="card"><div class="dot" style="background:#8E8E93">☺</div><h4>Face sheets</h4><p>Character and performer sheets with photos and costume notes, so operators know who they're picking up.</p></div>
-        </div>
+    <section class="more-band">
+      <div class="swipe" data-swipe>
+        <h2 class="swipe-title">There's more in the kit.</h2>
+        <!-- TODO: a picture behind each + -->
+        <ul class="swipe-row" tabindex="0" aria-label="More SpotPlot features">
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="7" height="18" rx="2"/><rect x="12.5" y="7" width="7" height="18" rx="2"/><rect x="21" y="7" width="7" height="18" rx="2"/></svg><h3>Every gel, every spot.</h3><p>Paperwork for the color load of each followspot.</p></div>
+            <div class="more-pic" id="more-0" role="img" aria-label="Color loads (picture coming)"><span>Color loads</span></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-0" aria-label="See Color loads"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="24" height="15" rx="3"/><path d="M4.5 12 27 6M10 10.5l3 3M17 8.700l3 3"/></svg><h3>Built around your show.</h3><p>Group cues by scene and song. Move a scene and its cues move with it.</p></div>
+            <div class="more-pic" id="more-1" role="img" aria-label="Scenes and acts (picture coming)"><span>Scenes and acts</span></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-1" aria-label="See Scenes and acts"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="3"/><path d="M11 11h10M11 16h10M11 21h6"/></svg><h3>Notes that get given.</h3><p>Write them on any cue, check them off, and print them by spot.</p></div>
+            <div class="more-pic" id="more-2" role="img" aria-label="Spot notes (picture coming)"><span>Spot notes</span></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-2" aria-label="See Spot notes"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 19V4M10.5 9 16 4l5.5 5"/><path d="M9 14H6v13h20V14h-3"/></svg><h3>One file, the whole show.</h3><p>Pass it to an assistant or save it for the next production.</p></div>
+            <div class="more-pic" id="more-3" role="img" aria-label="Share the show (picture coming)"><span>Share the show</span></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-3" aria-label="See Share the show"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h14M26 9h2M4 23h4M16 23h12"/><circle cx="22" cy="9" r="3.5"/><circle cx="12" cy="23" r="3.5"/></svg><h3>Your words, your icons.</h3><p>Custom actions, iris sizes, spot order and the details on every sheet.</p></div>
+            <div class="more-pic" id="more-4" role="img" aria-label="Make it yours (picture coming)"><span>Make it yours</span></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-4" aria-label="See Make it yours"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="6"/><path d="M4.5 28c1-6.5 5.5-9.5 11.5-9.5S26.5 21.5 27.5 28"/></svg><h3>Know who you're picking up.</h3><p>Photos and costume notes for every character and performer.</p></div>
+            <div class="more-pic" id="more-5" role="img" aria-label="Face sheets (picture coming)"><span>Face sheets</span></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-5" aria-label="See Face sheets"></button>
+          </li>
+        </ul>
+        <div class="swipe-arrows"><button type="button" data-dir="-1" aria-label="Previous feature" disabled>‹</button><button type="button" data-dir="1" aria-label="Next feature">›</button></div>
       </div>
     </section>
 
@@ -223,7 +281,7 @@
         <div class="faq">
           <details><summary>Which Macs does SpotPlot run on?</summary><p>Macs with Apple silicon (M1 or newer) and macOS 13 or later. Operators can follow the show on <a href="#ipad">SpotPlot for iPad</a>, free on the App Store.</p></details>
           <details id="windows"><summary>Is there a Windows version?</summary>
-            <p>Not yet. Would you use one? Leave your email and we'll let you know if SpotPlot comes to Windows.</p>
+            <p>It's coming. Join the waitlist to be notified.</p>
             <form id="windows-form" class="email-form">
               <input type="email" id="windows-email" aria-label="Email address" placeholder="you@email.com" autocomplete="email" required>
               <input type="text" name="website" id="windows-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
@@ -339,33 +397,63 @@
       window.addEventListener('resize', mark);
       mark();
     })();
-    // iPad scene: while the tall block scrolls past, the iPad (pinned in the middle) turns from upright
-    // to sideways, and the screen and caption change from the operator's spot to the caller's view
+    // iPad scene, as the tall block scrolls past: the screen is all blue gradient; "SpotPlot for iPad" pulls
+    // back from deep inside its letter l, so the black closes in around see-through words; the words rise to
+    // the top; the iPad comes up, then turns from one operator's spot to the caller's view
     (function () {
       var box = document.querySelector('[data-ipad-scroll]');
-      if (!box) return;
-      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var title = box.querySelector('.ipad-title'), sticky = box.querySelector('.ipad-sticky'), device = box.querySelector('.ipad-device'), portrait = box.querySelector('.ipad-portrait'),
-          landscape = box.querySelector('.ipad-landscape'), one = box.querySelector('.ipad-line.one'), two = box.querySelector('.ipad-line.two');
+          landscape = box.querySelector('.ipad-landscape'), one = box.querySelector('.ipad-line.one'), two = box.querySelector('.ipad-line.two'), canvas = box.querySelector('.ipad-sweep'), c = canvas.getContext('2d');
+      if (!c) return;
+      box.classList.add('live');
       var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
       var clamp = function (t) { return Math.max(0, Math.min(1, t)); };
-      var ticking = false;
+      var mix = function (a, b, t) { return a + (b - a) * t; };
+      var WORDS = 'SpotPlot for iPad', ticking = false, W = 0, H = 0, size = 72, font, half, lx, ly, start;
+      function measure() {
+        W = sticky.clientWidth; H = sticky.clientHeight;
+        var d = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = W * d; canvas.height = H * d;
+        c.setTransform(d, 0, 0, d, 0, 0);
+        size = parseFloat(getComputedStyle(title).fontSize);
+        font = '700 ' + size + 'px Inter, -apple-system, sans-serif';
+        c.font = font; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+        half = c.measureText(WORDS).width / 2;
+        var l = c.measureText('l');                       // the plain upright stroke to start inside
+        var stemLeft = -l.actualBoundingBoxLeft, stem = l.actualBoundingBoxRight + l.actualBoundingBoxLeft;
+        lx = c.measureText('SpotP').width + stemLeft + stem / 2 - half;   // its middle, from the middle of the words
+        ly = -l.actualBoundingBoxAscent / 2 + size * 0.36;
+        start = Math.max(W / stem, H / l.actualBoundingBoxAscent) * 1.25;   // big enough that the stroke covers the screen
+      }
+      function sweep(zoom, lift, up) {
+        var z = Math.exp(Math.log(start) * (1 - zoom));    // even-feeling zoom, from inside the l to full words
+        var k = (z - 1) / (start - 1);                     // 1 inside the l, 0 when the words are in place
+        var x = W / 2 - lx * z * Math.min(1, k * 3 + (1 - zoom)) , y = H / 2 - ly * z * Math.min(1, k * 3 + (1 - zoom)) + up * lift;
+        var full = 1 - zoom, reach = mix(half, W / 2, full), tall = H / 2 * full;
+        // The gradient belongs to the screen, not the words, so it's placed from inside their zoomed space
+        var inside = zoom <= 0 ? { x: 0, y: 0, z: 1 } : { x: x, y: y, z: z };
+        var at = function (v, o) { return (v - o) / inside.z; };
+        var g = c.createLinearGradient(at(W / 2 - reach, inside.x), at(H / 2 - tall, inside.y), at(W / 2 + reach, inside.x), at(H / 2 + tall, inside.y));
+        g.addColorStop(0, '#64D2FF'); g.addColorStop(0.55, '#0A84FF'); g.addColorStop(1, '#5E5CE6');
+        c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+        c.fillStyle = g;
+        if (zoom <= 0) { c.fillRect(0, 0, W, H); return; }
+        c.save(); c.translate(x, y); c.scale(z, z); c.font = font; c.fillText(WORDS, -half, size * 0.36); c.restore();
+      }
       function draw() {
         ticking = false;
         var r = box.getBoundingClientRect();
-        var p = still ? 0 : clamp(-r.top / (r.height - window.innerHeight));
-        // 0–25%: the title zooms in from huge. 25–40%: it rises to the top and the iPad comes up.
-        // 45–80%: the iPad turns sideways and the screen changes.
-        var zoom = ease(clamp(p / 0.25)), lift = ease(clamp((p - 0.25) / 0.15));
-        var H = sticky.clientHeight, th = title.offsetHeight;
-        var up = (H * 0.05 + th / 2) - H / 2;               // from the middle to near the top
-        title.style.transform = 'translate(-50%, -50%) translateY(' + (up * lift) + 'px) scale(' + (6 - 5 * zoom) + ')';
-        title.style.opacity = still ? 1 : zoom;
-        var rise = still ? 1 : lift;
-        device.parentElement.style.opacity = rise;
-        device.parentElement.style.transform = 'translateY(' + (40 * (1 - rise)) + 'vh)';
-        var turn = ease(clamp((p - 0.45) / 0.35));
-        device.style.transform = 'rotate(' + (-90 * turn) + 'deg) scale(' + (1 + 0.25 * turn) + ')';
+        if (r.bottom < -100 || r.top > window.innerHeight + 100) return;
+        var p = clamp(-(r.top - 52) / (r.height - window.innerHeight));
+        // 0–8%: all blue. 8–42%: the words pull back. 42–53%: they rise and the iPad comes up. 58–88%: it turns.
+        var zoom = clamp((p - 0.08) / 0.34), lift = ease(clamp((p - 0.42) / 0.11));
+        zoom = 1 - Math.pow(1 - zoom, 1.6);
+        sweep(zoom, lift, (H * 0.05 + size * 0.55) - H / 2);
+        device.parentElement.style.opacity = lift;
+        device.parentElement.style.transform = 'translateY(' + (40 * (1 - lift)) + 'vh)';
+        var turn = ease(clamp((p - 0.58) / 0.3));
+        device.style.transform = 'rotate(' + (-90 * turn) + 'deg) scale(' + (1 + (Math.min(1.25, (W - 24) / device.offsetHeight) - 1) * turn) + ')';
         var swap = clamp((turn - 0.35) / 0.3);            // the screen changes mid-turn
         portrait.style.opacity = 1 - swap;
         landscape.style.opacity = swap;
@@ -374,10 +462,50 @@
         two.style.opacity = inn; two.style.transform = 'translateY(' + (14 * (1 - inn)) + 'px)';
       }
       function ask() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+      function again() { measure(); ask(); }
       window.addEventListener('scroll', ask, { passive: true });
-      window.addEventListener('resize', ask);
+      window.addEventListener('resize', again);
+      measure(); draw();
+      if (document.fonts && document.fonts.load) document.fonts.load('700 72px Inter').then(again);
+    })();
+
+    // Three iPads: the two behind slide out from under the middle one as they scroll into view
+    (function () {
+      var trio = document.querySelector('[data-trio]');
+      if (!trio || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ticking = false;
+      function draw() {
+        ticking = false;
+        var r = trio.getBoundingClientRect(), h = window.innerHeight;
+        var t = Math.max(0, Math.min(1, (h - r.top) / (h * 0.55 + r.height * 0.5)));
+        trio.style.setProperty('--out', (1 - Math.pow(1 - t, 3)).toFixed(3));
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+      window.addEventListener('resize', draw);
       draw();
     })();
+
+    // Swipe rows: the arrows move one card at a time; each + turns its card into its picture and back
+    document.querySelectorAll('[data-swipe]').forEach(function (box) {
+      var row = box.querySelector('.swipe-row'), arrows = box.querySelectorAll('.swipe-arrows button');
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function mark() {
+        arrows[0].disabled = row.scrollLeft < 4;
+        arrows[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+      }
+      function go(dir) { row.scrollBy({ left: dir * (row.children[1].offsetLeft - row.children[0].offsetLeft), behavior: still ? 'auto' : 'smooth' }); }
+      arrows.forEach(function (b) { b.addEventListener('click', function () { go(Number(b.dataset.dir)); }); });
+      row.addEventListener('keydown', function (e) {
+        if (e.target !== row || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+        e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1);
+      });
+      row.addEventListener('scroll', mark, { passive: true });
+      window.addEventListener('resize', mark);
+      mark();
+      row.querySelectorAll('.more-plus').forEach(function (b) {
+        b.addEventListener('click', function () { b.setAttribute('aria-expanded', String(b.parentElement.classList.toggle('open'))); });
+      });
+    });
   </script>
 </body>
 </html>
