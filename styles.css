@@ -307,7 +307,7 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 .ipad-landscape { position: absolute; top: 50%; left: 50%; width: calc((var(--h) - 24px)); height: calc(var(--h) * 0.75 - 24px); transform: translate(-50%, -50%) rotate(90deg); opacity: 0; background: #fff; }
 .ipad-landscape img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .ipad-words { position: relative; order: 2; width: min(560px, calc(100% - 32px)); height: 64px; text-align: center; }
-.ipad-line { position: absolute; top: 0; left: 0; right: 0; margin: 0; font-size: 24px; line-height: 1.3; color: var(--text-2); }
+.ipad-line { position: absolute; top: 0; left: 0; right: 0; margin: 0; font-size: 24px; line-height: 1.3; color: var(--text-2); padding-bottom: 20px; will-change: transform, opacity; }
 .ipad-line b { color: var(--text); font-weight: 600; }
 .ipad-line.two { opacity: 0; }
 @media (max-width: 860px) {

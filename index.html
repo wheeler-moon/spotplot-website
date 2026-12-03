@@ -473,6 +473,9 @@
         var out = clamp(swap * 2), inn = clamp(swap * 2 - 1);   // the first line leaves, then the second arrives
         one.style.opacity = 1 - out; one.style.transform = 'translateY(' + (-14 * out) + 'px)';
         two.style.opacity = inn; two.style.transform = 'translateY(' + (14 * (1 - inn)) + 'px)';
+        // Fully hidden, not just see-through: Safari can leave a sliver of a faded line behind
+        one.style.visibility = out >= 1 ? 'hidden' : 'visible';
+        two.style.visibility = inn <= 0 ? 'hidden' : 'visible';
       }
       function ask() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
       function again() { measure(); ask(); }
