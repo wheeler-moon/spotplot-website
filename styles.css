@@ -297,7 +297,7 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 
 /* iPad scroll scene: a tall block whose middle stays pinned while the iPad turns */
 .ipad-section { padding-top: 0; }
-.ipad-scroll { height: 420vh; position: relative; margin: 0 0 72px; background: #000; }
+.ipad-scroll { height: 450vh; position: relative; margin: 0 0 72px; background: #000; }
 .ipad-sticky { position: sticky; top: 52px; height: calc(100vh - 52px); overflow: hidden; }
 .ipad-title { position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.03em; line-height: 1.05; transform-origin: center; will-change: transform, opacity; }
 .ipad-stage { position: absolute; inset: 0; padding-top: calc(5vh + 90px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; will-change: transform, opacity; }
@@ -311,7 +311,7 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 .ipad-line b { color: var(--text); font-weight: 600; }
 .ipad-line.two { opacity: 0; }
 @media (max-width: 860px) {
-  .ipad-scroll { height: 360vh; }
+  .ipad-scroll { height: 390vh; }
   .ipad-device { --h: min(44vh, 480px); }
   .ipad-line { font-size: 19px; }
 }

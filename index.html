@@ -424,12 +424,20 @@
         var stemLeft = -l.actualBoundingBoxLeft, stem = l.actualBoundingBoxRight + l.actualBoundingBoxLeft;
         lx = c.measureText('SpotP').width + stemLeft + stem / 2 - half;   // its middle, from the middle of the words
         ly = -l.actualBoundingBoxAscent / 2 + size * 0.36;
-        start = Math.max(W / stem, H / l.actualBoundingBoxAscent) * 1.25;   // big enough that the stroke covers the screen
+        start = Math.max((W + 2 * Math.abs(lx)) / stem, (H + 2 * Math.abs(ly)) / l.actualBoundingBoxAscent) * 1.25;   // big enough that the stroke covers the screen
+      }
+      // The blue glows up out of the black page: soft at the top (so there's never an edge), then all the way
+      function veil(q) {
+        if (q >= 1) return;
+        var top = 1 - clamp((q - 0.74) / 0.26), all = 1 - ease(clamp(q / 0.8)), reach = H * mix(1.1, 0.5, q);
+        var g = c.createLinearGradient(0, 0, 0, reach);
+        for (var n = 0; n <= 10; n++) g.addColorStop(n / 10, 'rgba(0,0,0,' + Math.max(all, top * (1 - ease(n / 10))).toFixed(3) + ')');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
       }
       function sweep(zoom, lift, up) {
         var z = Math.exp(Math.log(start) * (1 - zoom));    // even-feeling zoom, from inside the l to full words
-        var k = (z - 1) / (start - 1);                     // 1 inside the l, 0 when the words are in place
-        var x = W / 2 - lx * z * Math.min(1, k * 3 + (1 - zoom)) , y = H / 2 - ly * z * Math.min(1, k * 3 + (1 - zoom)) + up * lift;
+        // Zooming around the l keeps it in one spot the whole way, so the words never slide sideways
+        var x = W / 2 + lx * (1 - z), y = H / 2 + ly * (1 - z) + up * lift;
         var full = 1 - zoom, reach = mix(half, W / 2, full), tall = H / 2 * full;
         // The gradient belongs to the screen, not the words, so it's placed from inside their zoomed space
         var inside = zoom <= 0 ? { x: 0, y: 0, z: 1 } : { x: x, y: y, z: z };
@@ -446,13 +454,16 @@
         var r = box.getBoundingClientRect();
         if (r.bottom < -100 || r.top > window.innerHeight + 100) return;
         var p = clamp(-(r.top - 52) / (r.height - window.innerHeight));
-        // 0–8%: all blue. 8–42%: the words pull back. 42–53%: they rise and the iPad comes up. 58–88%: it turns.
-        var zoom = clamp((p - 0.08) / 0.34), lift = ease(clamp((p - 0.42) / 0.11));
+        // On the way in and to 10%: the blue glows up. 10–15%: all blue. 15–46%: the words pull back.
+        // 46–56%: they rise and the iPad comes up. 60–88%: it turns.
+        var q = clamp((window.innerHeight - r.top) / ((window.innerHeight - 52) * 1.35));
+        var zoom = clamp((p - 0.15) / 0.31), lift = ease(clamp((p - 0.46) / 0.1));
         zoom = 1 - Math.pow(1 - zoom, 1.6);
         sweep(zoom, lift, (H * 0.05 + size * 0.55) - H / 2);
+        veil(q);
         device.parentElement.style.opacity = lift;
         device.parentElement.style.transform = 'translateY(' + (40 * (1 - lift)) + 'vh)';
-        var turn = ease(clamp((p - 0.58) / 0.3));
+        var turn = ease(clamp((p - 0.6) / 0.28));
         device.style.transform = 'rotate(' + (-90 * turn) + 'deg) scale(' + (1 + (Math.min(1.25, (W - 24) / device.offsetHeight) - 1) * turn) + ')';
         var swap = clamp((turn - 0.35) / 0.3);            // the screen changes mid-turn
         portrait.style.opacity = 1 - swap;
