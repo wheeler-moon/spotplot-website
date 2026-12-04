@@ -384,4 +384,6 @@ details[open] summary::after { content: "+"; transform: rotate(45deg); }
 .more-plus::after { transform: rotate(90deg); }
 .more-plus:hover { transform: scale(1.06); }
 .more-card.open .more-plus { transform: rotate(45deg); }
+.more-link { position: absolute; left: 30px; bottom: 30px; font-size: 17px; font-weight: 600; color: var(--blue-text); }
+.more-link:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .more-pic, .more-plus, .more-front { transition: none; } }
