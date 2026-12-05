@@ -7,6 +7,8 @@
   <meta name="description" content="How to use SpotPlot: shows, spots and color frames, scenes, characters, the cue list, printing and sharing.">
   <link rel="icon" href="img/favicon.png">
   <link rel="stylesheet" href="styles.css">
+  <!-- Reloading the page comes back to the same spot -->
+  <script>(function(){try{var k='y:'+location.pathname;history.scrollRestoration='manual';addEventListener('pagehide',function(){sessionStorage.setItem(k,scrollY)});var n=performance.getEntriesByType('navigation')[0],y=+sessionStorage.getItem(k);if(n&&n.type==='reload'&&y&&!location.hash){var go=function(){scrollTo({top:y,behavior:'instant'})};addEventListener('DOMContentLoaded',go);addEventListener('load',function(){go();setTimeout(go,300)})}}catch(e){}})();</script>
 </head>
 <body>
   <header class="nav">

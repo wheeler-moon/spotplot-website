@@ -13,6 +13,8 @@
   <!-- Motion: turned on before the first paint so nothing flashes; turned back off if motion.js never loads -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('motion'); setTimeout(function () { if (!window.spotplotMotion) document.documentElement.classList.remove('motion'); }, 3000); }</script>
   <script src="motion.js" defer></script>
+  <!-- Reloading the page comes back to the same spot -->
+  <script>(function(){try{var k='y:'+location.pathname;history.scrollRestoration='manual';addEventListener('pagehide',function(){sessionStorage.setItem(k,scrollY)});var n=performance.getEntriesByType('navigation')[0],y=+sessionStorage.getItem(k);if(n&&n.type==='reload'&&y&&!location.hash){var go=function(){scrollTo({top:y,behavior:'instant'})};addEventListener('DOMContentLoaded',go);addEventListener('load',function(){go();setTimeout(go,300)})}}catch(e){}})();</script>
 </head>
 <body>
   <header class="nav">
