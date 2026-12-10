@@ -132,6 +132,10 @@ details p, details ul, details ol { color: var(--text-2); margin: 12px 0 0; }
 /* Download band */
 .band { text-align: center; background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(10, 132, 255, 0.25), transparent 70%); }
 .band img.icon { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 22px; }
+.band .insta { display: inline-flex; align-items: center; gap: 12px; margin-top: 40px; padding: 14px 24px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--text); font-size: 19px; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+.band .insta:hover { background: rgba(255,255,255,0.1); }
+.band .insta svg { width: 26px; height: 26px; color: #E1306C; flex-shrink: 0; }
+.band .insta strong { font-weight: 700; }
 
 /* Docs (manual & support) */
 .docs { display: grid; grid-template-columns: 220px 1fr; gap: 56px; padding: 56px 16px 96px; }
