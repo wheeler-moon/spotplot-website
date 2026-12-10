@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpotPlot: Modern Followspot Tracking</title>
+  <meta name="description" content="Modern followspot cue tracking and paperwork, designed for assistants and operators. On Mac and iPad.">
+  <meta property="og:title" content="SpotPlot: Modern Followspot Tracking">
+  <meta property="og:description" content="Modern followspot cue tracking and paperwork, designed for assistants and operators. On Mac and iPad.">
+  <meta property="og:image" content="img/cuelist.jpg">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <!-- Motion: turned on before the first paint so nothing flashes; turned back off if motion.js never loads -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('motion'); setTimeout(function () { if (!window.spotplotMotion) document.documentElement.classList.remove('motion'); }, 3000); }</script>
+  <script src="motion.js" defer></script>
+  <!-- Reloading the page comes back to the same spot -->
+  <script>(function(){try{var k='y:'+location.pathname;history.scrollRestoration='manual';addEventListener('pagehide',function(){sessionStorage.setItem(k,scrollY)});var n=performance.getEntriesByType('navigation')[0],y=+sessionStorage.getItem(k);if(n&&n.type==='reload'&&y&&!location.hash){var go=function(){scrollTo({top:y,behavior:'instant'})};addEventListener('DOMContentLoaded',go);addEventListener('load',function(){go();setTimeout(go,300)})}}catch(e){}})();</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="img/icon-256.png" alt="">SpotPlot</a>
+      <nav class="nav-links">
+        <a href="#features" class="hide-sm">Mac</a>
+        <a href="#paperwork" class="hide-sm">Paperwork</a>
+        <a href="#ipad">iPad</a>
+        <a href="#pricing">Pricing</a>
+        <a href="manual.html">Manual</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <a class="btn btn-primary btn-small" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <h1>Every Spot, Every Cue,<br><span class="grad">One App.</span></h1>
+      <p class="lede">Modern followspot cue tracking and paperwork, designed for assistants and operators.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#download">Download for Mac</a>
+        <a class="btn btn-secondary" href="#pricing">See pricing</a>
+      </div>
+      <p class="small">For Macs with Apple silicon</p>
+      <div class="shot">
+        <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+        <img src="img/cuelist.jpg" alt="SpotPlot's cue list: one row per light cue, with a column for each followspot showing its action, character, iris, color frames and notes." width="2000" height="1250">
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Everything the assistant needs. <span class="grad">In one app.</span></h2>
+          <p>SpotPlot modernizes the process for making spot paperwork.</p>
+        </div>
+
+        <div class="feature">
+          <div class="text">
+            <h3>The whole show, one file.</h3>
+            <p>Manage all the followspot paperwork with a modern interface that feels familiar.</p>
+            <ul>
+              <li>Default settings to allow for a show to be built quickly</li>
+              <li>Built and tested by industry professionals</li>
+              <li>SpotPlot for iPad puts the cue list in every operator's hands</li>
+            </ul>
+          </div>
+          <div class="media"><img src="img/dashboard.jpg" alt="A show's dashboard in SpotPlot, listing the cue list, scenes, characters, spot notes and printing, with each spot's operator, position and fixture." loading="lazy" width="2000" height="1250"></div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <section id="paperwork">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Paperwork</p>
+          <h2>Every sheet your team needs. <span class="grad">Ready to print.</span></h2>
+        </div>
+        <div class="gallery" data-gallery>
+          <div class="gallery-side">
+            <div class="gallery-arrows">
+              <button type="button" class="gallery-arrow" data-step="-1" aria-label="Previous sheet">&#8963;</button>
+              <button type="button" class="gallery-arrow" data-step="1" aria-label="Next sheet">&#8964;</button>
+            </div>
+            <ul class="gallery-list" role="tablist">
+              <li><button type="button" role="tab" aria-selected="true" data-index="0"><span class="head"><span class="plus">+</span><span class="name">Spot sheets</span></span>
+                <span class="caption"><b>Spot sheets.</b> Customize what each operator sees.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="1"><span class="head"><span class="plus">+</span><span class="name">Caller sheet</span></span>
+                <span class="caption"><b>Caller sheet.</b> Every spot side by side.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="2"><span class="head"><span class="plus">+</span><span class="name">Face sheets</span></span>
+                <span class="caption"><b>Face sheets.</b> Photos, performer names and costume notes.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="3"><span class="head"><span class="plus">+</span><span class="name">Color load</span></span>
+                <span class="caption"><b>Color load.</b> Every spot's gels, frame by frame, for load in.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="4"><span class="head"><span class="plus">+</span><span class="name">Spot notes</span></span>
+                <span class="caption"><b>Spot notes.</b> Notes the assistant takes during tech and previews.</span></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-index="5"><span class="head"><span class="plus">+</span><span class="name">Scene list</span></span>
+                <span class="caption"><b>Scene list.</b> Neatly stored and printable.</span></button></li>
+            </ul>
+          </div>
+          <div class="gallery-stage">
+            <img class="on" src="img/spot1-p1.jpg" alt="A printed SpotPlot spot sheet for one operator, with the gel load across the top." loading="lazy">
+            <img src="img/caller-p1.jpg" alt="A printed SpotPlot caller sheet with every spot side by side, cue by cue." loading="lazy">
+            <img src="img/characters-p1.jpg" alt="A printed SpotPlot face sheet with a photo, performer name and costume note for each character." loading="lazy">
+            <img src="img/color-p1.jpg" alt="A printed SpotPlot color load sheet: every spot's gels, frame by frame, with a box to tick as each one is loaded." loading="lazy">
+            <img src="img/notes-p1.jpg" alt="A printed SpotPlot spot notes sheet, with notes for all spots and for each operator, by cue." loading="lazy">
+            <img src="img/scenes-p1.jpg" alt="A printed SpotPlot scene list with each scene's song, number of cues, LQ and T· range and script pages." loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ipad" class="ipad-section">
+      <!-- Scroll scene: the iPad stays put while you scroll. It starts upright on one operator's spot sheet,
+           then turns sideways to the caller's view. -->
+      <div class="ipad-scroll" data-ipad-scroll>
+        <div class="ipad-sticky">
+          <canvas class="ipad-sweep" aria-hidden="true"></canvas>
+          <h2 class="ipad-title">SpotPlot for <span class="grad">iPad</span></h2>
+          <div class="ipad-stage">
+          <div class="ipad-words">
+            <p class="ipad-line one"><b>Every operator.</b> Their own spot, cue by cue, right in their hands.</p>
+            <p class="ipad-line two"><b>The caller.</b> Every spot side by side, the whole show at a glance.</p>
+          </div>
+          <div class="ipad-device">
+            <div class="ipad-screen">
+              <img class="ipad-portrait" src="img/ipad-spot.jpg" alt="SpotPlot for iPad, upright, showing one operator's spot, cue by cue.">
+              <div class="ipad-landscape"><img src="img/ipad-caller.jpg" alt="SpotPlot for iPad, sideways, showing the caller's view with every spot side by side."></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <!-- Three iPads: an update arriving for an operator, the caller, and the list of changes -->
+      <div class="trio-block">
+        <h2 class="swipe-title">Updates <span class="grad">live during tech.</span></h2>
+        <div class="trio" data-trio>
+          <div class="trio-ipad left"><div class="trio-screen"><img src="img/ipad-trio-caller.jpg" alt="The caller's iPad, every spot side by side, with an update waiting from the designer's Mac." loading="lazy"></div></div>
+          <div class="trio-ipad right"><div class="trio-screen"><img src="img/ipad-trio-changes.jpg" alt="The list of changes in an update, with an Update Now button." loading="lazy"></div></div>
+          <div class="trio-ipad mid"><div class="trio-screen"><img src="img/ipad-trio-spot.jpg" alt="An operator's iPad, upright, with an update waiting: Updates from ALD Computer, 3 changes for you." loading="lazy"></div></div>
+        </div>
+      </div>
+
+      <!-- Swipe cards: a tall picture in each -->
+      <div class="swipe" data-swipe>
+        <ul class="swipe-row" tabindex="0" aria-label="SpotPlot for iPad features">
+          <li class="tile">
+            <div class="tile-media"><img src="img/ipad-tile-updates.jpg" alt="The list of changes waiting on an iPad, with an Update Now button." loading="lazy"></div>
+            <p><b>You send updates when they're ready.</b> Operators choose when to take them.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media"><img class="tile-smaller" src="img/ipad-tile-columns.jpg" alt="Switches for each column in the cue list, with handles to reorder them." loading="lazy"></div>
+            <p><b>Operators choose what they see.</b> Their spot, their columns, their order.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media"><img src="img/ipad-tile-caller.jpg" alt="Caller Spots: tick which spots to show and drag to change their order." loading="lazy"></div>
+            <p><b>Caller view.</b> Every spot side by side, in the order you choose.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media"><img src="img/ipad-tile-flags.jpg" alt="Flag a cue: Missed, Clarify or Idea, with a note." loading="lazy"></div>
+            <p><b>Flag a cue</b> Missed, Clarify or Idea. Operators can write their own notes too.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media"><img src="img/ipad-tile-paperwork.jpg" alt="The Cue List and Paperwork switch." loading="lazy"></div>
+            <p><b>The paperwork comes too.</b> View the spot sheet or caller sheet right on the iPad.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media"><img src="img/ipad-tile-characters.jpg" alt="Character cards with photo, actor and costume." loading="lazy"></div>
+            <p><b>Characters.</b> Every photo, actor and costume, one tap away.</p>
+          </li>
+          <li class="tile">
+            <div class="tile-media tile-free"><img src="img/ipad-icon.png" alt="SpotPlot for iPad app icon" loading="lazy"><span>Free on the App Store</span></div>
+            <p><b>Free for operators.</b> Only the designer needs a license.</p>
+          </li>
+        </ul>
+        <div class="swipe-arrows"><button type="button" data-dir="-1" aria-label="Previous iPad feature" disabled>‹</button><button type="button" data-dir="1" aria-label="Next iPad feature">›</button></div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2>Simple plans. <span class="grad">Full access.</span></h2>
+          <p>Every plan includes every feature.</p>
+        </div>
+        <div class="plans">
+          <div class="plan featured">
+            <h3>Standard</h3>
+            <p class="who">For working designers and assistants</p>
+            <div class="price">$17<small> / month</small></div>
+            <p class="price-alt">or $170 / year <span class="save">Save 17%</span></p>
+            <ul>
+              <li>1 user</li>
+              <li>Full access to everything</li>
+              <li>Free updates</li>
+            </ul>
+            <!-- TODO at launch: replace with a link to the Stripe checkout (monthly / yearly) -->
+            <a class="btn btn-primary" href="#download" data-plan="standard" data-launch-signup>Email Me January 1</a>
+          </div>
+          <div class="plan">
+            <h3>Student</h3>
+            <p class="who">For students with a .edu email</p>
+            <div class="price">$8<small> / month</small></div>
+            <p class="price-alt">or $72 / year <span class="save">Save 25%</span></p>
+            <ul>
+              <li>1 user</li>
+              <li>Full access to everything</li>
+              <li>Requires .edu email verification</li>
+            </ul>
+            <!-- TODO at launch: replace with a link to the Stripe checkout (monthly / yearly) -->
+            <a class="btn btn-secondary" href="#download" data-plan="student" data-launch-signup>Email Me January 1</a>
+          </div>
+        </div>
+        <div class="soon">
+          <div class="plan">
+            <span class="tag">Coming soon</span>
+            <h3>Production</h3>
+            <p class="who">One flat fee per show. Covers the assistant, every operator and everyone else on the team.</p>
+            <ul>
+              <li>Custom amount of licenses based on size of show</li>
+              <li>Tied to one show, for its run</li>
+              <li>Bought by the production, LD or PE</li>
+            </ul>
+            <a class="btn btn-secondary" href="mailto:contact@spotplotapp.com?subject=SpotPlot%20Production%20plan&amp;body=Hi%20SpotPlot%2C%0D%0A%0D%0AI%27d%20like%20to%20be%20one%20of%20the%20first%20to%20use%20the%20Production%20plan.%0D%0A%0D%0AABOUT%20ME%0D%0AName%3A%20%0D%0ARole%20%28LD%2C%20associate%2C%20PE%2C%20production%20manager%E2%80%A6%29%3A%20%0D%0APhone%20%28optional%29%3A%20%0D%0A%0D%0ATHE%20SHOW%0D%0AShow%3A%20%0D%0AProducer%20or%20company%3A%20%0D%0ATheatre%20and%20city%3A%20%0D%0AFirst%20tech%3A%20%0D%0AOpening%20and%20closing%20%28or%20tour%20dates%29%3A%20%0D%0A%0D%0AHOW%20WE%27D%20USE%20IT%0D%0ANumber%20of%20followspots%3A%20%0D%0APeople%20who%20need%20SpotPlot%20on%20a%20Mac%3A%20%0D%0AOperators%20or%20callers%20using%20iPads%3A%20%0D%0AHow%20we%20do%20followspot%20paperwork%20now%3A%20%0D%0AWho%20would%20buy%20it%3A%20%0D%0A%0D%0AAnything%20else%3A%20%0D%0A" aria-label="Be the first to get the Production plan (starts an email)">Be the first to get it</a>
+          </div>
+          <div class="plan">
+            <span class="tag">Coming soon</span>
+            <h3>Institution</h3>
+            <p class="who">For schools, training programs, companies and studios</p>
+            <ul>
+              <li>Seats for your students, faculty or staff</li>
+              <li>Tied to your organization's name and domain</li>
+              <li>Renews yearly</li>
+            </ul>
+            <a class="btn btn-secondary" href="mailto:contact@spotplotapp.com?subject=SpotPlot%20Institution%20plan&amp;body=Hi%20SpotPlot%2C%0D%0A%0D%0AI%27d%20like%20to%20be%20one%20of%20the%20first%20to%20use%20the%20Institution%20plan.%0D%0A%0D%0AABOUT%20ME%0D%0AName%3A%20%0D%0ATitle%20and%20department%3A%20%0D%0APhone%20%28optional%29%3A%20%0D%0A%0D%0AYOUR%20ORGANIZATION%0D%0ASchool%2C%20program%2C%20company%20or%20studio%3A%20%0D%0AWebsite%3A%20%0D%0ACity%3A%20%0D%0A%0D%0AHOW%20WE%27D%20USE%20IT%0D%0AStudents%20who%20would%20use%20it%20each%20year%3A%20%0D%0AFaculty%20and%20staff%20who%20would%20use%20it%3A%20%0D%0AClasses%20or%20productions%20it%27s%20for%3A%20%0D%0AShows%20a%20year%20with%20followspots%3A%20%0D%0AMacs%3A%20students%27%20own%2C%20school%20computers%20or%20both%3A%20%0D%0AHow%20we%20do%20followspot%20paperwork%20now%3A%20%0D%0AWhen%20we%27d%20like%20to%20start%3A%20%0D%0AWho%20approves%20the%20purchase%3A%20%0D%0A%0D%0AAnything%20else%3A%20%0D%0A" aria-label="Be the first to get the Institution plan (starts an email)">Be the first to get it</a>
+          </div>
+        </div>
+        <p class="fine">Prices in US dollars. Subscriptions renew automatically and can be canceled any time.</p>
+      </div>
+    </section>
+
+    <section class="more-band">
+      <div class="swipe" data-swipe>
+        <h2 class="swipe-title">More to Explore</h2>
+        <ul class="swipe-row" tabindex="0" aria-label="More SpotPlot features">
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true" style="stroke:none"><polygon points="9,3 14,12 4,12" fill="currentColor"/><polygon points="23,13 28,4 18,4" fill="currentColor"/><g transform="translate(4.8 9) scale(.7)"><circle cx="8" cy="23" r="3.5" fill="currentColor" opacity="0.4"/><circle cx="24" cy="23" r="3.5" fill="currentColor"/><path d="M9 17 Q16 4 22.5 14.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/><polygon points="19.5,14.5 25,17.5 24.5,11.5" fill="currentColor"/></g></svg><h3>Custom symbols.</h3><p>Add your own actions with their own icons, or rename the built-in ones.</p></div>
+            <div class="more-pic" id="more-0"><img src="img/more-symbols.jpg" alt="Custom actions with their own icons in Show Settings" loading="lazy"></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-0" aria-label="See Custom symbols"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 19V4M10.5 9 16 4l5.5 5"/><path d="M9 14H6v13h20V14h-3"/></svg><h3>One file.</h3><p>Export it and save it to pass on to future productions.</p></div>
+            <div class="more-pic" id="more-1"><img src="img/more-export.jpg" alt="The Export menu: SpotPlot Show File or Spreadsheet" loading="lazy"></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-1" aria-label="See Share the show"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v15M10.5 13.5 16 19l5.5-5.5"/><path d="M9 14H6v13h20V14h-3"/></svg><h3>Coming from FileMaker?</h3><p>Import your old shows, scene list and all.</p></div>
+            <div class="more-pic" id="more-2"><img src="img/more-filemaker.jpg" alt="The Import menu with FileMaker Show" loading="lazy"></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-2" aria-label="See Import from FileMaker"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="7" height="16" rx="2"/><rect x="12.5" y="3" width="7" height="16" rx="2" stroke-dasharray="2.5 2"/><rect x="22" y="5" width="7" height="16" rx="2"/><path d="M8 27h16M10.5 24.5 8 27l2.5 2.5M21.5 24.5 24 27l-2.5 2.5"/></svg><h3>Spots in any order.</h3><p>It's easier than ever to change the order of your spots.</p></div>
+            <div class="more-pic" id="more-3"><img src="img/more-order.jpg" alt="Spot Order in Show Settings" loading="lazy"></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-3" aria-label="See Spot order"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16Z"/><circle cx="16" cy="16" r="4"/></svg><h3>Show only what matters.</h3><p>Console running intensity or color? Hide it from the cue list and the prints.</p></div>
+            <div class="more-pic" id="more-4"><img src="img/more-visibility.jpg" alt="Cue Visibility in Show Settings" loading="lazy"></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-4" aria-label="See Cue visibility"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4v24M16 4v24M24 4v24"/><rect x="4.5" y="15" width="7" height="4" rx="1.5" fill="#000"/><rect x="12.5" y="8" width="7" height="4" rx="1.5" fill="#000"/><rect x="20.5" y="20" width="7" height="4" rx="1.5" fill="#000"/></svg><h3>Cue defaults.</h3><p>Set the intensity, time, iris and color every new cue begins with.</p></div>
+            <div class="more-pic" id="more-5"><img src="img/more-defaults.jpg" alt="Cue Defaults in Show Settings" loading="lazy"></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-5" aria-label="See Cue defaults"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M10 22l6 6 6-6"/><circle cx="16" cy="9" r="3.5"/></svg><h3>Tracking.</h3><p>Character, iris and color all track through the cue list the way they should.</p></div>
+            <div class="more-pic" id="more-6"><img src="img/more-tracking.jpg" alt="Captain Hook tracking through three cues on Spot 1" loading="lazy"></div>
+            <button type="button" class="more-plus" aria-expanded="false" aria-controls="more-6" aria-label="See Tracking"></button>
+          </li>
+          <li class="more-card">
+            <div class="more-front"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="24" cy="16" r="2"/></svg><h3>And so much more.</h3><p>Renumbering, cover pages, custom iris sizes and more.</p></div>
+            <a class="more-link" href="manual.html">Read the manual ›</a>
+          </li>
+        </ul>
+        <div class="swipe-arrows"><button type="button" data-dir="-1" aria-label="Previous feature" disabled>‹</button><button type="button" data-dir="1" aria-label="Next feature">›</button></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head"><h2>Questions</h2></div>
+        <div class="faq">
+          <details><summary>Which Macs does SpotPlot run on?</summary><p>Macs with Apple silicon (M1 or newer) and macOS 13 or later. Operators can follow the show on <a href="#ipad">SpotPlot for iPad</a>, free on the App Store.</p></details>
+          <details id="windows"><summary>Is there a Windows version?</summary>
+            <p>It's coming. Join the waitlist to be notified.</p>
+            <form id="windows-form" class="email-form">
+              <input type="email" id="windows-email" aria-label="Email address" placeholder="you@email.com" autocomplete="email" required>
+              <input type="text" name="website" id="windows-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+              <button class="btn btn-primary" type="submit">Join the waitlist</button>
+            </form>
+            <p id="windows-msg" class="form-msg" role="status"></p>
+          </details>
+          <details><summary>My followspot paperwork is in FileMaker. Can I bring my shows?</summary><p>Yes. SpotPlot imports followspot shows straight from the FileMaker file, no FileMaker needed: spots, gels, characters, scenes and every cue. See <a href="manual.html#filemaker">Import from FileMaker</a>.</p></details>
+          <details><summary>Do I need to be online?</summary><p>Only to activate your license. After that SpotPlot works without Wi-Fi, and your shows are saved on your Mac.</p></details>
+          <details><summary>Can I share a show with my associate or another designer?</summary><p>Yes. Export the show from its dashboard (or press <kbd>⌘E</kbd>) and send the .spotplot file. Everything comes along: cues, notes, highlights, photos and the logo. They double-click it to open it in SpotPlot.</p></details>
+          <details><summary>How do I get updates?</summary><p>SpotPlot updates itself. You can also choose SpotPlot → Check for Updates at any time. Requires an internet connection and for the app to be open.</p></details>
+        </div>
+        <p class="fine" style="font-size:15px">More answers on the <a href="support.html">Support</a> page, and everything about using the app in the <a href="manual.html">Manual</a>.</p>
+      </div>
+    </section>
+
+    <section id="download" class="band">
+      <div class="wrap">
+        <img class="icon" src="img/icon-256.png" alt="SpotPlot app icon">
+        <h2>Get SpotPlot for Mac.</h2>
+        <p style="color:var(--text-2);font-size:19px;margin:0 0 28px">Download the app, then sign in with your license key. Licenses go on sale soon.</p>
+        <div class="ctas" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://github.com/wheeler-moon/spotplot-releases/releases/latest/download/SpotPlot.dmg">Download for Mac</a>
+          <a class="btn btn-secondary" href="#pricing">See pricing</a>
+        </div>
+        <!-- TODO at launch (Jan 1): remove this launch-day email form and its script, and turn Pricing's "Email Me January 1" buttons into Buy buttons -->
+        <form id="launch-form" class="email-form launch-form">
+          <input type="email" id="launch-email" aria-label="Email address" placeholder="you@email.com" autocomplete="email" required>
+          <input type="text" name="website" id="launch-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <button class="btn btn-secondary" type="submit">Email Me at Launch</button>
+        </form>
+        <p id="launch-msg" class="form-msg launch-msg" role="status">One email when licenses go on sale. <a href="privacy.html">Privacy</a></p>
+        <p class="fine">Requires a Mac with Apple silicon and macOS 13 or later. <a href="manual.html#install">Installation help</a></p>
+        <p class="fine">On Windows? <a href="#windows" data-open-windows>Join the waitlist</a></p>
+        <!-- TODO at launch: App Store badge/link for SpotPlot for iPad -->
+        <p class="fine">Operators: get <a href="#ipad">SpotPlot for iPad</a>, free on the App Store.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2027 SpotPlot</span>
+      <span>Using SpotPlot? <a href="https://www.instagram.com/spotplot_/" target="_blank" rel="noopener">Tag us on Instagram</a></span>
+      <nav>
+        <a href="manual.html">Manual</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:contact@spotplotapp.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    // Paperwork gallery: the chosen pill grows in place into its caption box (the words fade in once it
+    // has opened), the one before shrinks back to a pill, and the sheet on the right fades across
+    document.querySelectorAll('[data-gallery]').forEach(function (g) {
+      var tabs = Array.prototype.slice.call(g.querySelectorAll('[role=tab]'));
+      var imgs = g.querySelectorAll('.gallery-stage > *');
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var current = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+      function resize(btn, change) {
+        if (still) { change(); return; }
+        var from = btn.getBoundingClientRect();
+        btn.style.transition = 'none'; btn.style.width = ''; btn.style.height = '';
+        change();
+        var to = btn.getBoundingClientRect();
+        btn.style.width = from.width + 'px'; btn.style.height = from.height + 'px';
+        btn.offsetWidth;   // start from the old size
+        btn.style.transition = '';
+        btn.style.width = to.width + 'px'; btn.style.height = to.height + 'px';
+        clearTimeout(btn._done);
+        btn._done = setTimeout(function () { btn.style.width = ''; btn.style.height = ''; }, 600);
+      }
+      function show(i) {
+        i = (i + tabs.length) % tabs.length;
+        if (i === current) return;
+        var old = tabs[current], next = tabs[i];
+        resize(old, function () { old.setAttribute('aria-selected', 'false'); });
+        resize(next, function () { next.setAttribute('aria-selected', 'true'); });
+        imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+        current = i;
+      }
+      tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
+      g.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { show(current + Number(b.dataset.step)); }); });
+    });
+
+    // Windows waitlist: links to #windows open its question; the form sends the email to SpotPlot's server
+    (function () {
+      var box = document.getElementById('windows'), form = document.getElementById('windows-form'), msg = document.getElementById('windows-msg');
+      function open() { box.open = true; }
+      document.querySelectorAll('[data-open-windows]').forEach(function (a) { a.addEventListener('click', open); });
+      if (location.hash === '#windows') { open(); box.scrollIntoView(); }
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var button = form.querySelector('button');
+        button.disabled = true; msg.textContent = 'Sending…'; msg.className = 'form-msg';
+        try {
+          var r = await fetch('https://spotplot-server.onrender.com/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: document.getElementById('windows-email').value.trim(), website: document.getElementById('windows-website').value }) });
+          var data = await r.json().catch(function () { return {}; });
+          if (r.ok) { msg.textContent = 'You\'re on the list. Thank you!'; form.reset(); form.hidden = true; }
+          else { msg.textContent = data.error || 'Something went wrong. Please try again.'; msg.className = 'form-msg error'; }
+        } catch (err) { msg.textContent = 'Couldn\'t reach SpotPlot. Check your connection and try again.'; msg.className = 'form-msg error'; }
+        button.disabled = false;
+      });
+    })();
+
+    // Pricing's "Email Me January 1" buttons: go to the launch-day email box and put the cursor in it
+    document.querySelectorAll('[data-launch-signup]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var box = document.getElementById('launch-email');
+        if (!box || document.getElementById('launch-form').hidden) return;
+        e.preventDefault();
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { box.focus({ preventScroll: true }); }, 500);
+      });
+    });
+
+    // Launch-day email: adds the address to SpotPlot's launch list (one email on January 1)
+    (function () {
+      var form = document.getElementById('launch-form'), msg = document.getElementById('launch-msg');
+      if (!form) return;
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var button = form.querySelector('button');
+        button.disabled = true; msg.textContent = 'Sending…'; msg.className = 'form-msg launch-msg';
+        try {
+          var r = await fetch('https://spotplot-server.onrender.com/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: document.getElementById('launch-email').value.trim(), website: document.getElementById('launch-website').value }) });
+          var data = await r.json().catch(function () { return {}; });
+          if (r.ok) { msg.textContent = 'You\'re on the list. See you January 1!'; form.reset(); form.hidden = true; }
+          else { msg.textContent = data.error || 'Something went wrong. Please try again.'; msg.className = 'form-msg launch-msg error'; }
+        } catch (err) { msg.textContent = 'Couldn\'t reach SpotPlot. Check your connection and try again.'; msg.className = 'form-msg launch-msg error'; }
+        button.disabled = false;
+      });
+    })();
+
+    // Product bar: the link for the part of the page you're reading is underlined
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      function mark() {
+        var y = window.scrollY + window.innerHeight * 0.35, on = -1;
+        sections.forEach(function (sec, i) { if (sec && sec.offsetTop <= y) on = i; });
+        if (on >= 0 && sections[on].offsetTop + sections[on].offsetHeight < y) on = -1;
+        links.forEach(function (a, i) { a.classList.toggle('here', i === on); });
+        document.querySelector('.nav').classList.toggle('scrolled', window.scrollY > 40);
+      }
+      window.addEventListener('scroll', mark, { passive: true });
+      window.addEventListener('resize', mark);
+      mark();
+    })();
+    // iPad scene, as the tall block scrolls past: the screen is all blue gradient; "SpotPlot for iPad" pulls
+    // back from deep inside its letter l, so the black closes in around see-through words; the words rise to
+    // the top; the iPad comes up, then turns from one operator's spot to the caller's view
+    (function () {
+      var box = document.querySelector('[data-ipad-scroll]');
+      if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var title = box.querySelector('.ipad-title'), sticky = box.querySelector('.ipad-sticky'), device = box.querySelector('.ipad-device'), portrait = box.querySelector('.ipad-portrait'),
+          landscape = box.querySelector('.ipad-landscape'), one = box.querySelector('.ipad-line.one'), two = box.querySelector('.ipad-line.two'), canvas = box.querySelector('.ipad-sweep'), c = canvas.getContext('2d');
+      if (!c) return;
+      box.classList.add('live');
+      var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      var clamp = function (t) { return Math.max(0, Math.min(1, t)); };
+      var mix = function (a, b, t) { return a + (b - a) * t; };
+      var WORDS = 'SpotPlot for iPad', ticking = false, W = 0, H = 0, size = 72, font, half, lx, ly, start;
+      function measure() {
+        W = sticky.clientWidth; H = sticky.clientHeight;
+        var d = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = W * d; canvas.height = H * d;
+        c.setTransform(d, 0, 0, d, 0, 0);
+        size = parseFloat(getComputedStyle(title).fontSize);
+        font = '700 ' + size + 'px Inter, -apple-system, sans-serif';
+        c.font = font; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+        half = c.measureText(WORDS).width / 2;
+        var l = c.measureText('l');                       // the plain upright stroke to start inside
+        var stemLeft = -l.actualBoundingBoxLeft, stem = l.actualBoundingBoxRight + l.actualBoundingBoxLeft;
+        lx = c.measureText('SpotP').width + stemLeft + stem / 2 - half;   // its middle, from the middle of the words
+        ly = -l.actualBoundingBoxAscent / 2 + size * 0.36;
+        start = Math.max((W + 2 * Math.abs(lx)) / stem, (H + 2 * Math.abs(ly)) / l.actualBoundingBoxAscent) * 1.25;   // big enough that the stroke covers the screen
+      }
+      // The blue glows up out of the black page: soft at the top (so there's never an edge), then all the way
+      function veil(q) {
+        if (q >= 1) return;
+        var top = 1 - clamp((q - 0.74) / 0.26), all = 1 - ease(clamp(q / 0.8)), reach = H * mix(1.1, 0.5, q);
+        var g = c.createLinearGradient(0, 0, 0, reach);
+        for (var n = 0; n <= 10; n++) g.addColorStop(n / 10, 'rgba(0,0,0,' + Math.max(all, top * (1 - ease(n / 10))).toFixed(3) + ')');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+      }
+      function sweep(zoom, lift, up) {
+        var z = Math.exp(Math.log(start) * (1 - zoom));    // even-feeling zoom, from inside the l to full words
+        // Zooming around the l keeps it in one spot the whole way, so the words never slide sideways
+        var x = W / 2 + lx * (1 - z), y = H / 2 + ly * (1 - z) + up * lift;
+        var full = 1 - zoom, reach = mix(half, W / 2, full), tall = H / 2 * full;
+        // The gradient belongs to the screen, not the words, so it's placed from inside their zoomed space
+        var inside = zoom <= 0 ? { x: 0, y: 0, z: 1 } : { x: x, y: y, z: z };
+        var at = function (v, o) { return (v - o) / inside.z; };
+        var g = c.createLinearGradient(at(W / 2 - reach, inside.x), at(H / 2 - tall, inside.y), at(W / 2 + reach, inside.x), at(H / 2 + tall, inside.y));
+        g.addColorStop(0, '#64D2FF'); g.addColorStop(0.55, '#0A84FF'); g.addColorStop(1, '#5E5CE6');
+        c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+        c.fillStyle = g;
+        if (zoom <= 0) { c.fillRect(0, 0, W, H); return; }
+        c.save(); c.translate(x, y); c.scale(z, z); c.font = font; c.fillText(WORDS, -half, size * 0.36); c.restore();
+      }
+      function draw() {
+        ticking = false;
+        var r = box.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > window.innerHeight + 100) return;
+        var p = clamp(-(r.top - 52) / (r.height - window.innerHeight));
+        // On the way in and to 10%: the blue glows up. 10–15%: all blue. 15–46%: the words pull back.
+        // 46–56%: they rise and the iPad comes up. 60–88%: it turns.
+        var q = clamp((window.innerHeight - r.top) / ((window.innerHeight - 52) * 1.35));
+        var zoom = clamp((p - 0.15) / 0.31), lift = ease(clamp((p - 0.46) / 0.1));
+        zoom = 1 - Math.pow(1 - zoom, 1.6);
+        sweep(zoom, lift, (H * 0.05 + size * 0.55) - H / 2);
+        veil(q);
+        device.parentElement.style.opacity = lift;
+        device.parentElement.style.transform = 'translateY(' + (40 * (1 - lift)) + 'vh)';
+        var turn = ease(clamp((p - 0.6) / 0.28));
+        device.style.transform = 'rotate(' + (-90 * turn) + 'deg) scale(' + (1 + (Math.min(1.25, (W - 24) / device.offsetHeight) - 1) * turn) + ')';
+        var swap = clamp((turn - 0.35) / 0.3);            // the screen changes mid-turn
+        portrait.style.opacity = clamp(1 - swap * 2);    // fades through black: out first, then the sideways screen in
+        landscape.style.opacity = clamp(swap * 2 - 1);
+        var out = clamp(swap * 2), inn = clamp(swap * 2 - 1);   // the first line leaves, then the second arrives
+        one.style.opacity = 1 - out; one.style.transform = 'translateY(' + (-14 * out) + 'px)';
+        two.style.opacity = inn; two.style.transform = 'translateY(' + (14 * (1 - inn)) + 'px)';
+        // Fully hidden, not just see-through: Safari can leave a sliver of a faded line behind
+        one.style.visibility = out >= 1 ? 'hidden' : 'visible';
+        two.style.visibility = inn <= 0 ? 'hidden' : 'visible';
+      }
+      function ask() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+      function again() { measure(); ask(); }
+      window.addEventListener('scroll', ask, { passive: true });
+      window.addEventListener('resize', again);
+      measure(); draw();
+      if (document.fonts && document.fonts.load) document.fonts.load('700 72px Inter').then(again);
+    })();
+
+    // Three iPads: the two behind slide out from under the middle one as they scroll into view
+    (function () {
+      var trio = document.querySelector('[data-trio]');
+      if (!trio || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ticking = false;
+      function draw() {
+        ticking = false;
+        var r = trio.getBoundingClientRect(), h = window.innerHeight;
+        var t = Math.max(0, Math.min(1, (h - r.top) / (h * 0.55 + r.height * 0.5)));
+        trio.style.setProperty('--out', (1 - Math.pow(1 - t, 3)).toFixed(3));
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+      window.addEventListener('resize', draw);
+      draw();
+    })();
+
+    // Swipe rows: the arrows move one card at a time; each + turns its card into its picture and back
+    document.querySelectorAll('[data-swipe]').forEach(function (box) {
+      var row = box.querySelector('.swipe-row'), arrows = box.querySelectorAll('.swipe-arrows button');
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function mark() {
+        arrows[0].disabled = row.scrollLeft < 4;
+        arrows[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+      }
+      function go(dir) { row.scrollBy({ left: dir * (row.children[1].offsetLeft - row.children[0].offsetLeft), behavior: still ? 'auto' : 'smooth' }); }
+      arrows.forEach(function (b) { b.addEventListener('click', function () { go(Number(b.dataset.dir)); }); });
+      row.addEventListener('keydown', function (e) {
+        if (e.target !== row || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+        e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1);
+      });
+      row.addEventListener('scroll', mark, { passive: true });
+      window.addEventListener('resize', mark);
+      mark();
+      row.querySelectorAll('.more-plus').forEach(function (b) {
+        // One card open at a time: opening one closes the others
+        b.addEventListener('click', function () {
+          var opening = !b.parentElement.classList.contains('open');
+          row.querySelectorAll('.more-card.open').forEach(function (c) { c.classList.remove('open'); c.querySelector('.more-plus').setAttribute('aria-expanded', 'false'); });
+          if (opening) { b.parentElement.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpotPlot Support</title>
+  <meta name="description" content="SpotPlot support: frequently asked questions, troubleshooting and how to get in touch.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <!-- Reloading the page comes back to the same spot -->
+  <script>(function(){try{var k='y:'+location.pathname;history.scrollRestoration='manual';addEventListener('pagehide',function(){sessionStorage.setItem(k,scrollY)});var n=performance.getEntriesByType('navigation')[0],y=+sessionStorage.getItem(k);if(n&&n.type==='reload'&&y&&!location.hash){var go=function(){scrollTo({top:y,behavior:'instant'})};addEventListener('DOMContentLoaded',go);addEventListener('load',function(){go();setTimeout(go,300)})}}catch(e){}})();</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="img/icon-256.png" alt="">SpotPlot</a>
+      <nav class="nav-links">
+        <a href="index.html#features" class="hide-sm">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="manual.html">Manual</a>
+        <a href="support.html" aria-current="page">Support</a>
+      </nav>
+      <a class="btn btn-primary btn-small" href="index.html#download">Download</a>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <aside class="toc">
+      <p>Support</p>
+      <a href="#contact">Contact</a>
+      <a href="#licenses">Licenses and Macs</a>
+      <a href="#billing">Plans and billing</a>
+      <a href="#app">Using the app</a>
+      <a href="#printing">Printing</a>
+      <a href="#ipad">SpotPlot for iPad</a>
+      <a href="#trouble">Troubleshooting</a>
+    </aside>
+
+    <article class="doc">
+      <h1>Support</h1>
+      <p class="intro">Answers to common questions. For step-by-step help with every screen, see the <a href="manual.html">Manual</a>.</p>
+
+      <div class="contact-card" id="contact">
+        <h2>Get in touch</h2>
+        <p style="margin:0 0 18px">Questions, bugs or ideas: in SpotPlot, choose <strong>Help → Send Feedback…</strong> (or <strong>Contact Support</strong>). It starts an email to us with your SpotPlot and macOS versions already filled in. A screenshot helps.</p>
+        <a class="btn btn-primary" href="mailto:contact@spotplotapp.com?subject=SpotPlot%20support">Email support</a>
+      </div>
+
+      <h2 id="licenses">Licenses and Macs</h2>
+      <div class="faq" style="margin:0">
+        <details><summary>I got a new Mac. How do I move my license?</summary><p>On the old Mac, open Home → Settings and click <strong>Sign Out…</strong> next to This Mac, then sign in with your email and license key on the new Mac. Old Mac already gone? Email us and we'll move it for you. To bring your shows along, export each one from the old Mac and import it on the new one (see <a href="manual.html#share">Sharing</a>).</p></details>
+        <details><summary>Does SpotPlot work offline?</summary><p>Yes. You need an internet connection once, to activate your license. After that your shows are saved on your Mac, so a theatre with no Wi-Fi is fine.</p></details>
+        <details><summary>Where do I find my license key?</summary><p>It's in your purchase email. In the app it's under Home → Settings → Account.</p></details>
+      </div>
+
+      <h2 id="billing">Plans and billing</h2>
+      <div class="faq" style="margin:0">
+        <details><summary>What's the difference between the plans?</summary><p>Every plan has every feature. Standard is for working professionals; Student is the same app at a lower price for students with a .edu email (valid for 4 years or graduation date, whichever comes sooner). Production (one flat fee per show, covering the assistant and all operators) and Institution (for schools, companies and studios) are coming soon. See <a href="index.html#pricing">Pricing</a>.</p></details>
+        <details><summary>How does student verification work?</summary><p>Buy the Student plan with your .edu email address. We may ask you to confirm it from that address.</p></details>
+        <details><summary>Can I switch between monthly and yearly, or cancel?</summary><p>Yes. In Settings, click <strong>Manage…</strong> to switch or cancel any time, and SpotPlot keeps working until the end of the period you've paid for.</p></details>
+        <details><summary>My payment failed. What happens?</summary><p>SpotPlot shows a notice with a button to update your card. Update it soon to keep SpotPlot working.</p></details>
+        <details><summary>Can I get a refund?</summary><p>Payments are final, so canceling stops future charges rather than refunding the current month or year; SpotPlot keeps working until the end of the period you've paid for. Charged by mistake, like twice for the same period? Email us and we'll fix it. Details are in the <a href="terms.html#refunds">Terms</a>.</p></details>
+        <details><summary>What happens to my shows if my subscription ends?</summary><p>Your shows stay saved on your Mac and are all there when you subscribe again. To keep copies you can use elsewhere, export them as .spotplot files (and print any PDFs you need) while your subscription is active. See the <a href="terms.html">Terms</a> for cancellation and refunds.</p></details>
+      </div>
+
+      <h2 id="app">Using the app</h2>
+      <div class="faq" style="margin:0">
+        <details><summary>What do the T· numbers mean?</summary><p>T· is the spot cue number operators use to keep their place, printed under each LQ. Inserting cues makes them jump around; click <strong>Renumber T·</strong> in the cue list to number them 1, 2, 3… again. Your cue order never changes.</p></details>
+        <details><summary>What's the difference between Off and Tracked?</summary><p><strong>Off</strong> means the spot isn't used in that cue. <strong>Tracked</strong> means nothing changes: the spot carries on from the previous cue.</p></details>
+        <details><summary>How do I give the same gel load to every spot?</summary><p>Fill in one spot's color frames, then on each other spot choose <strong>Copy colors from…</strong> and pick that spot. The permanent color and fixture type come along too.</p></details>
+        <details><summary>I swapped operators between positions. Can I move their cues?</summary><p>Yes. In Show Settings → Spot Settings, use <strong>Swap spots</strong> to exchange all cue data between two spots for the whole show.</p></details>
+        <details><summary>How do I hide a detail like intensity from the printouts?</summary><p>Show Settings → Cue Visibility. Untick <strong>Show on print</strong> (or <strong>Show on cue list</strong>) for that detail. Nothing is deleted; tick it again to bring it back.</p></details>
+        <details><summary>Can I undo a change?</summary><p>Yes. Press <kbd>⌘Z</kbd> in the cue list, Scenes, Characters or Spot Settings.</p></details>
+        <details><summary>How do I see the tips again?</summary><p>Choose Help → Show Tips Again.</p></details>
+      </div>
+
+      <h2 id="printing">Printing</h2>
+      <div class="faq" style="margin:0">
+        <details><summary>Why are some color frames highlighted in yellow?</summary><p>Yellow marks a color change: the first time each spot uses a color, and every time it changes.</p></details>
+        <details><summary>Can I print just part of the show?</summary><p>Yes. In <strong>Page Setup</strong>, choose a Page Range or a T· Range. Spot sheets can also hide Off or Tracked cues.</p></details>
+      </div>
+
+      <h2 id="ipad">SpotPlot for iPad</h2>
+      <div class="faq" style="margin:0">
+        <details><summary>How do I get my show on the iPad?</summary><p>Ask your designer for the show's code. In SpotPlot on the Mac it's in Show Settings → iPad Sync, with <strong>Let iPads connect to this show</strong> turned on. On the iPad, tap <strong>Add Show</strong>, choose the Mac and enter the code. Or open a .spotplot show file sent by AirDrop, Mail or Files.</p></details>
+        <details><summary>The iPad doesn't find the Mac.</summary><p>Put both on the same network and keep SpotPlot open on the Mac. On the iPad, make sure Local Network is on for SpotPlot in Settings. Some theatre and campus networks keep devices apart; a small Wi-Fi router of your own fixes that.</p></details>
+        <details><summary>Does it work without the Mac?</summary><p>Yes. Shows stay on the iPad, with their cues and paperwork. The Mac is only needed to send updates.</p></details>
+        <details><summary>How do updates arrive?</summary><p>The designer clicks <strong>Send to iPads</strong> on the Mac, and the operator taps <strong>Update</strong> when ready. Your cues never change without you.</p></details>
+        <details><summary>Can operators mark cues on the iPad?</summary><p>Yes. Tap a cue to flag it (<strong>Missed</strong>, <strong>Clarify</strong> or <strong>Idea</strong>) or add <strong>My note</strong>. Notes stay on that iPad.</p></details>
+        <details><summary>Anything to set before a performance?</summary><p>Turn on <strong>Do Not Disturb</strong>, and turn off automatic app updates (Settings → Apps → App Store) so nothing changes during a run.</p></details>
+        <details><summary>Which iPads does it run on?</summary><p>Any iPad with iPadOS 26 or later.</p></details>
+      </div>
+
+      <h2 id="trouble">Troubleshooting</h2>
+      <div class="faq" style="margin:0">
+        <details><summary>SpotPlot won't open, or macOS says it can't check it.</summary><p>Make sure you dragged SpotPlot into your Applications folder and opened it from there, not from the disk image. SpotPlot is signed and notarized by Apple. If macOS still won't open it, email us with a screenshot of the message.</p></details>
+        <details><summary>The print preview is blank or says it can't make the PDF.</summary><p>Quit SpotPlot and open it again. If it keeps happening, email us your SpotPlot version and which sheet you were printing.</p></details>
+        <details><summary>A .spotplot file won't import.</summary><p>Make sure you're on the latest version (SpotPlot → Check for Updates…). Files made by a newer version need the newer app. Still stuck? Email us the file.</p></details>
+        <details><summary>How do I update SpotPlot?</summary><p>SpotPlot updates itself. Choose SpotPlot → Check for Updates…, or Home → Settings → <strong>Check Now</strong>, to check now, or <a href="index.html#download">download the latest version</a> and replace the app in Applications. Your shows aren't affected.</p></details>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2027 SpotPlot</span>
+      <span>Using SpotPlot? <a href="https://www.instagram.com/spotplot_/" target="_blank" rel="noopener">Tag us on Instagram</a></span>
+      <nav>
+        <a href="manual.html">Manual</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:contact@spotplotapp.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
